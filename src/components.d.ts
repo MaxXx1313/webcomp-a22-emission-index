@@ -6,9 +6,11 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ViewLayout } from "./utils/breakpoints";
+import { EmissionData } from "./data/emissions/EmissionData";
 import { IconName } from "./blocks/icon/icon.component";
 import { Map } from "leaflet";
 export { ViewLayout } from "./utils/breakpoints";
+export { EmissionData } from "./data/emissions/EmissionData";
 export { IconName } from "./blocks/icon/icon.component";
 export { Map } from "leaflet";
 export namespace Components {
@@ -39,7 +41,7 @@ export namespace Components {
     interface NoiAirQualityList {
         "idSelected": string;
         "layout": ViewLayout;
-        "stationArr": AirQualityShort[] | null;
+        "stationArr": EmissionData[] | null;
     }
     /**
      * (INTERNAL) Backdrop component.
@@ -65,6 +67,14 @@ export namespace Components {
           * @default false
          */
         "iconOnly": boolean;
+    }
+    /**
+     * (INTERNAL)
+     */
+    interface NoiEmissionDataList {
+        "idSelected": string;
+        "layout": ViewLayout;
+        "stationArr": EmissionData[] | null;
     }
     /**
      * (INTERNAL) render an icon.
@@ -105,6 +115,10 @@ export interface NoiButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLNoiButtonElement;
 }
+export interface NoiEmissionDataListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLNoiEmissionDataListElement;
+}
 export interface NoiInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLNoiInputElement;
@@ -124,7 +138,7 @@ declare global {
         new (): HTMLNoiA22EmissionIndexElement;
     };
     interface HTMLNoiAirQualityListElementEventMap {
-        "itemClick": AirQualityShort;
+        "itemClick": EmissionData;
     }
     /**
      * (INTERNAL) part of 'noi-a22-air-quality'
@@ -183,6 +197,26 @@ declare global {
         prototype: HTMLNoiButtonElement;
         new (): HTMLNoiButtonElement;
     };
+    interface HTMLNoiEmissionDataListElementEventMap {
+        "itemClick": EmissionData;
+    }
+    /**
+     * (INTERNAL)
+     */
+    interface HTMLNoiEmissionDataListElement extends Components.NoiEmissionDataList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLNoiEmissionDataListElementEventMap>(type: K, listener: (this: HTMLNoiEmissionDataListElement, ev: NoiEmissionDataListCustomEvent<HTMLNoiEmissionDataListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLNoiEmissionDataListElementEventMap>(type: K, listener: (this: HTMLNoiEmissionDataListElement, ev: NoiEmissionDataListCustomEvent<HTMLNoiEmissionDataListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLNoiEmissionDataListElement: {
+        prototype: HTMLNoiEmissionDataListElement;
+        new (): HTMLNoiEmissionDataListElement;
+    };
     /**
      * (INTERNAL) render an icon.
      * Icons are embedded inside the component (so far).
@@ -240,6 +274,7 @@ declare global {
         "noi-air-quality-list": HTMLNoiAirQualityListElement;
         "noi-backdrop": HTMLNoiBackdropElement;
         "noi-button": HTMLNoiButtonElement;
+        "noi-emission-data-list": HTMLNoiEmissionDataListElement;
         "noi-icon": HTMLNoiIconElement;
         "noi-input": HTMLNoiInputElement;
         "noi-map": HTMLNoiMapElement;
@@ -269,8 +304,8 @@ declare namespace LocalJSX {
     interface NoiAirQualityList {
         "idSelected"?: string;
         "layout"?: ViewLayout;
-        "onItemClick"?: (event: NoiAirQualityListCustomEvent<AirQualityShort>) => void;
-        "stationArr"?: AirQualityShort[] | null;
+        "onItemClick"?: (event: NoiAirQualityListCustomEvent<EmissionData>) => void;
+        "stationArr"?: EmissionData[] | null;
     }
     /**
      * (INTERNAL) Backdrop component.
@@ -304,6 +339,15 @@ declare namespace LocalJSX {
           * Emitted when user clicks on the button
          */
         "onBtnClick"?: (event: NoiButtonCustomEvent<MouseEvent>) => void;
+    }
+    /**
+     * (INTERNAL)
+     */
+    interface NoiEmissionDataList {
+        "idSelected"?: string;
+        "layout"?: ViewLayout;
+        "onItemClick"?: (event: NoiEmissionDataListCustomEvent<EmissionData>) => void;
+        "stationArr"?: EmissionData[] | null;
     }
     /**
      * (INTERNAL) render an icon.
@@ -344,6 +388,7 @@ declare namespace LocalJSX {
         "noi-air-quality-list": NoiAirQualityList;
         "noi-backdrop": NoiBackdrop;
         "noi-button": NoiButton;
+        "noi-emission-data-list": NoiEmissionDataList;
         "noi-icon": NoiIcon;
         "noi-input": NoiInput;
         "noi-map": NoiMap;
@@ -369,6 +414,10 @@ declare module "@stencil/core" {
              * (INTERNAL) Backdrop component.
              */
             "noi-button": LocalJSX.NoiButton & JSXBase.HTMLAttributes<HTMLNoiButtonElement>;
+            /**
+             * (INTERNAL)
+             */
+            "noi-emission-data-list": LocalJSX.NoiEmissionDataList & JSXBase.HTMLAttributes<HTMLNoiEmissionDataListElement>;
             /**
              * (INTERNAL) render an icon.
              * Icons are embedded inside the component (so far).

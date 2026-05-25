@@ -7,13 +7,13 @@ import "../../../../mocks";
 
 import { h } from '@stencil/core';
 import { newSpecPage } from "@stencil/core/testing";
-import { AirQualityListComponent } from "./air-quality-list.component";
+import { EmissionDataListComponent } from "./emission-data-list.component";
 
 describe('noi-air-quality-list', () => {
   it('should render component', async () => {
 
     const page = await newSpecPage({
-      components: [AirQualityListComponent],
+      components: [EmissionDataListComponent],
       template: () => (<noi-air-quality-list layout="desktop"></noi-air-quality-list>),
     });
 
@@ -22,7 +22,7 @@ describe('noi-air-quality-list', () => {
 
   it('should render layout class: desktop', async () => {
     const page = await newSpecPage({
-      components: [AirQualityListComponent],
+      components: [EmissionDataListComponent],
       template: () => (<noi-air-quality-list layout="desktop"></noi-air-quality-list>),
     });
 
@@ -32,7 +32,7 @@ describe('noi-air-quality-list', () => {
   it('should render layout class: tablet', async () => {
 
     const page = await newSpecPage({
-      components: [AirQualityListComponent],
+      components: [EmissionDataListComponent],
       template: () => (<noi-air-quality-list layout="tablet"></noi-air-quality-list>),
     });
 
@@ -41,7 +41,7 @@ describe('noi-air-quality-list', () => {
 
   it('should render layout class: mobile', async () => {
     const page = await newSpecPage({
-      components: [AirQualityListComponent],
+      components: [EmissionDataListComponent],
       template: () => (<noi-air-quality-list layout="mobile"></noi-air-quality-list>),
     });
 

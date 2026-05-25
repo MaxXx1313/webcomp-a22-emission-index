@@ -6,21 +6,21 @@ import { Component, Element, Event, EventEmitter, forceUpdate, h, Host, Prop, St
 import { prepareSearchString } from "../../../../utils/quickSearch";
 import { LanguageDataService } from "../../../../data/language/language-data-service";
 import { getLayoutClass, ViewLayout } from "../../../../utils/breakpoints";
-import { AirQualityShort } from "../../../../data/air-quality/AirQualityShort";
 import { StencilComponent } from "../../../../utils/StencilComponent";
+import { EmissionData } from "../../../../data/emissions/EmissionData";
 
 /**
- * (INTERNAL) part of 'noi-a22-air-quality'
+ * (INTERNAL)
  */
 @Component({
-  tag: 'noi-air-quality-list',
-  styleUrl: 'air-quality-list.css',
+  tag: 'noi-emission-data-list',
+  styleUrl: 'emission-data-list.css',
   scoped: true,
 })
-export class AirQualityListComponent implements StencilComponent {
+export class EmissionDataListComponent implements StencilComponent {
 
   @Prop({mutable: true})
-  stationArr: AirQualityShort[] | null = null;
+  stationArr: EmissionData[] | null = null;
 
   @Prop({mutable: true})
   idSelected: string = null;
@@ -32,10 +32,10 @@ export class AirQualityListComponent implements StencilComponent {
   searchString: string = null;
 
   @State()
-  stationArrFiltered: AirQualityShort[] = [];
+  stationArrFiltered: EmissionData[] = [];
 
   @Event()
-  itemClick: EventEmitter<AirQualityShort>;
+  itemClick: EventEmitter<EmissionData>;
 
   @Element() el: HTMLElement;
 
@@ -101,7 +101,7 @@ export class AirQualityListComponent implements StencilComponent {
     </Host>
   }
 
-  _renderItem(station: AirQualityShort) {
+  _renderItem(station: EmissionData) {
     let itemClass = 'item';
     if (this.idSelected === station.scode) {
       itemClass += ' item--selected';

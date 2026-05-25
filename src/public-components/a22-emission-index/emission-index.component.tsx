@@ -7,8 +7,8 @@ import { DivIcon, LayerGroup, Map, Marker, Polyline, Popup } from 'leaflet';
 import { getLayoutClass, resolveLayoutAuto, ViewLayout } from "../../utils/breakpoints";
 import { LanguageDataService } from "../../data/language/language-data-service";
 import { StencilComponent } from "../../utils/StencilComponent";
-import { AirQualityDataService } from "../../data/air-quality/air-quality-data-service";
-import { AirQualityShort } from "../../data/air-quality/AirQualityShort";
+import { EmissionsDataService } from "../../data/emissions/emissions-data.service";
+import { EmissionData } from "../../data/emissions/EmissionData";
 
 /**
  * Road air quality component
@@ -57,14 +57,14 @@ export class EmissionIndexComponent implements StencilComponent {
   selectedMarker: Marker = null;
 
   @State()
-  stationsList: AirQualityShort[] | null = [];
+  stationsList: EmissionData[] | null = [];
 
   @State()
-  selectedStation: AirQualityShort = null;
+  selectedStation: EmissionData = null;
 
   @Element() el: HTMLElement;
 
-  airQualityDataService: AirQualityDataService;
+  airQualityDataService: EmissionsDataService;
   languageService: LanguageDataService;
 
   constructor() {
@@ -74,7 +74,7 @@ export class EmissionIndexComponent implements StencilComponent {
     this.mapReady = this.mapReady.bind(this);
 
     this.languageService = LanguageDataService.getInstance();
-    this.airQualityDataService = new AirQualityDataService();
+    this.airQualityDataService = new EmissionsDataService();
   }
 
   connectedCallback() {
@@ -100,7 +100,7 @@ export class EmissionIndexComponent implements StencilComponent {
   async refreshData() {
     // re-subscribe to data source
     if (this.map) {
-      await this.airQualityDataService.getAirQuality()
+      await this.airQualityDataService.getEmission()
         .then(stationsList => {
           this.stationsList = stationsList;
           this._recalculateMarkers();
@@ -207,7 +207,7 @@ export class EmissionIndexComponent implements StencilComponent {
     this._selectStation(null);
   }
 
-  itemClick(event: CustomEvent<AirQualityShort>) {
+  itemClick(event: CustomEvent<EmissionData>) {
     this._selectStation(event.detail.scode);
   }
 
@@ -239,12 +239,12 @@ export class EmissionIndexComponent implements StencilComponent {
     return (
       <Host class={getLayoutClass(this.layoutResolved)}>
         <div class="layout__content">
-          <noi-air-quality-list class="layout__list"
-                                part="list"
-                                layout={this.layoutResolved}
-                                idSelected={this.selectedStationId}
-                                stationArr={this.stationsList}
-                                onItemClick={e => this.itemClick(e)}></noi-air-quality-list>
+          <noi-emission-data-list class="layout__list"
+                                  part="list"
+                                  layout={this.layoutResolved}
+                                  idSelected={this.selectedStationId}
+                                  stationArr={this.stationsList}
+                                  onItemClick={e => this.itemClick(e)}></noi-emission-data-list>
           <div class="layout__center">
             <noi-map part="map" onMapReady={e => this.mapReady(e)}></noi-map>
             {/*
