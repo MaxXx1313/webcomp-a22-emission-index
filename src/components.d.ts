@@ -36,14 +36,6 @@ export namespace Components {
         "refreshData": () => Promise<void>;
     }
     /**
-     * (INTERNAL) part of 'noi-a22-air-quality'
-     */
-    interface NoiAirQualityList {
-        "idSelected": string;
-        "layout": ViewLayout;
-        "stationArr": EmissionData[] | null;
-    }
-    /**
      * (INTERNAL) Backdrop component.
      */
     interface NoiBackdrop {
@@ -103,10 +95,6 @@ export namespace Components {
     interface NoiMap {
     }
 }
-export interface NoiAirQualityListCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLNoiAirQualityListElement;
-}
 export interface NoiBackdropCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLNoiBackdropElement;
@@ -136,26 +124,6 @@ declare global {
     var HTMLNoiA22EmissionIndexElement: {
         prototype: HTMLNoiA22EmissionIndexElement;
         new (): HTMLNoiA22EmissionIndexElement;
-    };
-    interface HTMLNoiAirQualityListElementEventMap {
-        "itemClick": EmissionData;
-    }
-    /**
-     * (INTERNAL) part of 'noi-a22-air-quality'
-     */
-    interface HTMLNoiAirQualityListElement extends Components.NoiAirQualityList, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLNoiAirQualityListElementEventMap>(type: K, listener: (this: HTMLNoiAirQualityListElement, ev: NoiAirQualityListCustomEvent<HTMLNoiAirQualityListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLNoiAirQualityListElementEventMap>(type: K, listener: (this: HTMLNoiAirQualityListElement, ev: NoiAirQualityListCustomEvent<HTMLNoiAirQualityListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLNoiAirQualityListElement: {
-        prototype: HTMLNoiAirQualityListElement;
-        new (): HTMLNoiAirQualityListElement;
     };
     interface HTMLNoiBackdropElementEventMap {
         "backdropClick": void;
@@ -271,7 +239,6 @@ declare global {
     };
     interface HTMLElementTagNameMap {
         "noi-a22-emission-index": HTMLNoiA22EmissionIndexElement;
-        "noi-air-quality-list": HTMLNoiAirQualityListElement;
         "noi-backdrop": HTMLNoiBackdropElement;
         "noi-button": HTMLNoiButtonElement;
         "noi-emission-data-list": HTMLNoiEmissionDataListElement;
@@ -297,15 +264,6 @@ declare namespace LocalJSX {
           * Hides legend threshold values
          */
         "legendHideThreshold"?: boolean;
-    }
-    /**
-     * (INTERNAL) part of 'noi-a22-air-quality'
-     */
-    interface NoiAirQualityList {
-        "idSelected"?: string;
-        "layout"?: ViewLayout;
-        "onItemClick"?: (event: NoiAirQualityListCustomEvent<EmissionData>) => void;
-        "stationArr"?: EmissionData[] | null;
     }
     /**
      * (INTERNAL) Backdrop component.
@@ -385,7 +343,6 @@ declare namespace LocalJSX {
     }
     interface IntrinsicElements {
         "noi-a22-emission-index": NoiA22EmissionIndex;
-        "noi-air-quality-list": NoiAirQualityList;
         "noi-backdrop": NoiBackdrop;
         "noi-button": NoiButton;
         "noi-emission-data-list": NoiEmissionDataList;
@@ -402,10 +359,6 @@ declare module "@stencil/core" {
              * Road air quality component
              */
             "noi-a22-emission-index": LocalJSX.NoiA22EmissionIndex & JSXBase.HTMLAttributes<HTMLNoiA22EmissionIndexElement>;
-            /**
-             * (INTERNAL) part of 'noi-a22-air-quality'
-             */
-            "noi-air-quality-list": LocalJSX.NoiAirQualityList & JSXBase.HTMLAttributes<HTMLNoiAirQualityListElement>;
             /**
              * (INTERNAL) Backdrop component.
              */
