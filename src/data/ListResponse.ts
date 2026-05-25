@@ -2,7 +2,18 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export interface ListResponseV2<T> {
-  offset:number;
+export interface ListResponse<T> {
+  TotalResults: number;
+  TotalPages: number;
+  CurrentPage: number;
+  PreviousPage: string;
+  NextPage: string;
+  Seed: string;
+  Items: T[];
+}
+
+export interface ListDataResponse<T> {
+  offset: number;
+  limit: number;
   data: T[];
 }

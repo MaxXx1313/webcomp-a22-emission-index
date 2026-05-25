@@ -6,18 +6,16 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ViewLayout } from "./utils/breakpoints";
-import { AirQualityShort } from "./data/air-quality/AirQualityShort";
 import { IconName } from "./blocks/icon/icon.component";
 import { Map } from "leaflet";
 export { ViewLayout } from "./utils/breakpoints";
-export { AirQualityShort } from "./data/air-quality/AirQualityShort";
 export { IconName } from "./blocks/icon/icon.component";
 export { Map } from "leaflet";
 export namespace Components {
     /**
      * Road air quality component
      */
-    interface NoiA22AirQuality {
+    interface NoiA22EmissionIndex {
         /**
           * Language
          */
@@ -119,11 +117,11 @@ declare global {
     /**
      * Road air quality component
      */
-    interface HTMLNoiA22AirQualityElement extends Components.NoiA22AirQuality, HTMLStencilElement {
+    interface HTMLNoiA22EmissionIndexElement extends Components.NoiA22EmissionIndex, HTMLStencilElement {
     }
-    var HTMLNoiA22AirQualityElement: {
-        prototype: HTMLNoiA22AirQualityElement;
-        new (): HTMLNoiA22AirQualityElement;
+    var HTMLNoiA22EmissionIndexElement: {
+        prototype: HTMLNoiA22EmissionIndexElement;
+        new (): HTMLNoiA22EmissionIndexElement;
     };
     interface HTMLNoiAirQualityListElementEventMap {
         "itemClick": AirQualityShort;
@@ -238,7 +236,7 @@ declare global {
         new (): HTMLNoiMapElement;
     };
     interface HTMLElementTagNameMap {
-        "noi-a22-air-quality": HTMLNoiA22AirQualityElement;
+        "noi-a22-emission-index": HTMLNoiA22EmissionIndexElement;
         "noi-air-quality-list": HTMLNoiAirQualityListElement;
         "noi-backdrop": HTMLNoiBackdropElement;
         "noi-button": HTMLNoiButtonElement;
@@ -251,7 +249,7 @@ declare namespace LocalJSX {
     /**
      * Road air quality component
      */
-    interface NoiA22AirQuality {
+    interface NoiA22EmissionIndex {
         /**
           * Language
          */
@@ -342,7 +340,7 @@ declare namespace LocalJSX {
         "onMapReady"?: (event: NoiMapCustomEvent<Map>) => void;
     }
     interface IntrinsicElements {
-        "noi-a22-air-quality": NoiA22AirQuality;
+        "noi-a22-emission-index": NoiA22EmissionIndex;
         "noi-air-quality-list": NoiAirQualityList;
         "noi-backdrop": NoiBackdrop;
         "noi-button": NoiButton;
@@ -358,7 +356,7 @@ declare module "@stencil/core" {
             /**
              * Road air quality component
              */
-            "noi-a22-air-quality": LocalJSX.NoiA22AirQuality & JSXBase.HTMLAttributes<HTMLNoiA22AirQualityElement>;
+            "noi-a22-emission-index": LocalJSX.NoiA22EmissionIndex & JSXBase.HTMLAttributes<HTMLNoiA22EmissionIndexElement>;
             /**
              * (INTERNAL) part of 'noi-a22-air-quality'
              */

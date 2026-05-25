@@ -2,6 +2,13 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+
+/**
+ * iso-8601 string
+ */
+export type DateTimeString = string;
+
+
 /**
  * Data received from api
  */
@@ -16,11 +23,13 @@ export interface Datatype {
   tmeasurements: Measurement[];
 }
 
-
-export interface Measurement<T = string | number | any> {
-  mvalue: T;
-  mvalidtime: string; // $date-time
-  mtransactiontime: string; // $date-time
+export interface Measurement {
+  mvalue: string | number | any;
+  mvalidtime: DateTimeString;
+  mtransactiontime: DateTimeString;
+  /**
+   * Distance in seconds between two measurements
+   */
   mperiod: number;
   /**
    * Important: Nested objects are not available when you use flat as representation, refer to them directly instead.
@@ -28,25 +37,35 @@ export interface Measurement<T = string | number | any> {
   mprovenance: Provenance;
 }
 
+
 export interface Provenance {
   prname: string;
   prversion: string;
   prlineage: string;
 }
 
+export interface Datatype {
+  tname: string;
+  tunit: string;
+  ttype: string;
+  tdescription: string;
+  tmeasurements: Measurement[];
+}
+
+
 export interface Station {
   sname: string;
   stype: string;
   scode: string;
   sorigin: string;
-  sactive: boolean;
+  sactive: string;
   scoordinate: Coordinate;
   smetadata: any;
-  sparent: any; // TBD
+// sparent:Parent;
 }
 
-export interface Coordinate {
-  x: number;
-  y: number;
+interface Coordinate {
+  x: number
+  y: number
   srid: number;
 }
