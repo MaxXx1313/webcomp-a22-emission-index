@@ -52,34 +52,34 @@ function _reduceData(data: EmissionData_Flat[]): EmissionData[] {
           scoordinate: d.scoordinate,
         },
       };
+    }
 
-      switch (d.tname) {
-        case 'CO2-emissions-impact':
-          if (_stationHash[d.scode].co2) {
-            console.warn('Duplicated co2 data for station: ', d.scode);
-          }
-          _stationHash[d.scode].co2 = {
-            tname: d.tname,
-            tdescription: d.tdescription,
-            mvalue: d.mvalue,
-            mvalidtime: d.mvalidtime,
-          };
-          break;
+    switch (d.tname) {
+      case 'CO2-emissions-impact':
+        if (_stationHash[d.scode].co2) {
+          console.warn('Duplicated co2 data for station: ', d.scode);
+        }
+        _stationHash[d.scode].co2 = {
+          tname: d.tname,
+          tdescription: d.tdescription,
+          mvalue: d.mvalue,
+          mvalidtime: d.mvalidtime,
+        };
+        break;
 
-        case 'NOx-emissions-impact':
-          if (_stationHash[d.scode].nox) {
-            console.warn('Duplicated nox data for station: ', d.scode);
-          }
-          _stationHash[d.scode].nox = {
-            tname: d.tname,
-            tdescription: d.tdescription,
-            mvalue: d.mvalue,
-            mvalidtime: d.mvalidtime,
-          };
-          break;
-        default:
-          console.warn('Unknown data type: ', d.tname);
-      }
+      case 'NOx-emissions-impact':
+        if (_stationHash[d.scode].nox) {
+          console.warn('Duplicated nox data for station: ', d.scode);
+        }
+        _stationHash[d.scode].nox = {
+          tname: d.tname,
+          tdescription: d.tdescription,
+          mvalue: d.mvalue,
+          mvalidtime: d.mvalidtime,
+        };
+        break;
+      default:
+        console.warn('Unknown data type: ', d.tname);
     }
   }
 
