@@ -43,63 +43,41 @@
 
 
   /**
-   * @prop --color-air-good: Color for 'good' air quality
+   * @prop --color-level-low: Color for 'good' air quality
    */
-  --color-air-good: #50f0e6;
+  --color-level-low: #50f0e6;
   /**
-   * @prop --color-air-very-good-contrast: Contrast color for 'good' air quality
+   * @prop --color-level-low-contrast: Contrast color for 'good' air quality
    */
-  --color-air-good-contrast: #333333;
+  --color-level-low-contrast: #333333;
 
   /**
-   * @prop --color-air-fair: Color for 'fair' air quality
+   * @prop --color-level-medium: Color for 'moderate' air quality
    */
-  --color-air-fair: #50ccaa;
+  --color-level-medium: #f0e641;
   /**
-   * @prop --color-air-fair-contrast: Contrast color for 'fair' air quality
+   * @prop --color-level-medium-contrast: Contrast color for 'moderate' air quality
    */
-  --color-air-fair-contrast: #EEE;
+  --color-level-medium-contrast: #333333;
 
   /**
-   * @prop --color-air-moderate: Color for 'moderate' air quality
+   * @prop --color-level-high: Color for 'poor' air quality
    */
-  --color-air-moderate: #f0e641;
+  --color-level-high: #ff5050;
   /**
-   * @prop --color-air-moderate-contrast: Contrast color for 'moderate' air quality
+   * @prop --color-level-high-contrast: Contrast color for 'poor' air quality
    */
-  --color-air-moderate-contrast: #333333;
+  --color-level-high-contrast: #EEE;
+
 
   /**
-   * @prop --color-air-poor: Color for 'poor' air quality
+   * @prop --color-level-unknown: Color for unknown/missing air quality
    */
-  --color-air-poor: #ff5050;
+  --color-level-unknown: #A1A1A1;
   /**
-   * @prop ---color-air-poor-contrast: Contrast color for 'poor' air quality
+   * @prop --color-level-unknown:  Contrast color for 'unknown' air quality
    */
-  --color-air-poor-contrast: #EEE;
-
-  /**
-   * @prop --color-air-very-poor: Color for 'very poor' air quality
-   */
-  --color-air-very-poor: #960032;
-  /**
-   * @prop ---color-air-very-poor-contrast: Contrast color for 'very poor' air quality
-   */
-  --color-air-very-poor-contrast: #EEE;
-
-  /**
-   * @prop --color-air-extremely-poor: Color for 'extremely poor' air quality
-   */
-  --color-air-extremely-poor: #7d2181;
-  /**
-   * @prop ---color-air-extremely-poor-contrast: Contrast color for 'extremely poor' air quality
-   */
-  --color-air-extremely-poor-contrast: #EEE;
-
-  /**
-   * @prop --color-air-unknown: Color for unknown/missing air quality
-   */
-  --color-air-unknown: #A1A1A1;
+  --color-level-unknown-contrast: #000;
 
   /**
    * @prop --scrollbar-color: Scrollbar thumb color
@@ -338,56 +316,37 @@ noi-map {
 }
 
 
-/** air quality **/
-.air-quality--0 {
-  color: var(--color-air-unknown);
+/** levels **/
+.level--unknown {
+  color: var(--color-level-unknown);
 }
 
-.air-quality--1 {
-  color: var(--color-air-good);
+.level--low {
+  color: var(--color-level-low);
 }
 
-.air-quality--2 {
-  color: var(--color-air-fair);
+.level--medium {
+  color: var(--color-level-medium);
 }
 
-.air-quality--3 {
-  color: var(--color-air-moderate);
+.level--high {
+  color: var(--color-level-high);
 }
 
-.air-quality--4 {
-  color: var(--color-air-poor);
+
+/** level contrast **/
+.level--unknown-contrast {
+  color: var(--color-level-unknown-contrast);
 }
 
-.air-quality--5 {
-  color: var(--color-air-very-poor);
+.level--low-contrast {
+  color: var(--color-level-low-contrast);
 }
 
-.air-quality--6 {
-  color: var(--color-air-extremely-poor);
+.level--medium-contrast {
+  color: var(--color-level-medium-contrast);
+}
+.level--high-contrast {
+  color: var(--color-level-high-contrast);
 }
 
-/** air quality contrast **/
-.air-quality-contrast--1 {
-  color: var(--color-air-good-contrast);
-}
-
-.air-quality-contrast--2 {
-  color: var(--color-air-fair-contrast);
-}
-
-.air-quality-contrast--3 {
-  color: var(--color-air-moderate-contrast);
-}
-
-.air-quality-contrast--4 {
-  color: var(--color-air-poor-contrast);
-}
-
-.air-quality-contrast--5 {
-  color: var(--color-air-very-poor-contrast);
-}
-
-.air-quality-contrast--6 {
-  color: var(--color-air-extremely-poor-contrast);
-}

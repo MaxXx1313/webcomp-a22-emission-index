@@ -110,7 +110,8 @@ export class EmissionDataListComponent implements StencilComponent {
                     class={itemClass}
                     onClick={() => this.itemClick.emit(station)}>
       <div class="item__wrapper">
-        <div class={'item__box air-quality--' + station.co2?.mvalue}></div>
+        <div class={'item__box level--' + station.nox?.mvalue}></div>
+        <div class={'item__box level--' + station.co2?.mvalue}></div>
         <div class="item__inner">
           <div class="item__title">{station.station.sname}</div>
           <div class="item__values">
