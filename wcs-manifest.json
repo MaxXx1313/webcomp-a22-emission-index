@@ -1,0 +1,97 @@
+{
+  "title": "Air quality",
+  "shortName": "noi-a22-air-quality",
+  "description": "A responsive webcomponent for showing air quality on Brennerlec A22 road",
+  "descriptionAbstract": "A responsive webcomponent for showing air quality on Brennerlec A22 road",
+  "license": "AGPL-3.0-or-later",
+  "repositoryUrl": "https://github.com/noi-techpark/webcomp-a22-air-quality.git",
+  "copyrightHolders": [
+    {
+      "name": "NOI",
+      "email": "info@noi.bz.it",
+      "organization": "NOI S.p.A",
+      "organizationUrl": "https://noi.bz.it"
+    }
+  ],
+  "authors": [
+    {
+      "name": "NOI",
+      "email": "digital@noi.bz.it",
+      "organization": "NOI S.p.A",
+      "organizationUrl": "https://noi.bz.it"
+    },
+    {
+      "name": "Solhea",
+      "email": "info@solhea.com",
+      "organization": "Solhea S.R.L.",
+      "organizationUrl": "https://solhea.com"
+    }
+  ],
+  "image": "wcs-logo.png",
+  "searchTags": [],
+  "dist": {
+    "basePath": "dist/bundle/noi-a22-air-quality",
+    "files": [
+      "noi-a22-air-quality.js",
+      "data_a22.json",
+      "i18n_en.json",
+      "i18n_it.json"
+    ],
+    "scripts": [
+      {
+        "file": "noi-a22-air-quality.js",
+        "parameter": "type='module'"
+      }
+    ]
+  },
+  "configuration": {
+    "tagName": "noi-a22-air-quality",
+    "options": [
+      {
+        "key": "layout",
+        "type": "select",
+        "label": "Layout appearance",
+        "required": false,
+        "options": {
+          "values": [
+            "desktop",
+            "mobile",
+            "auto"
+          ],
+          "default": "auto"
+        }
+      },
+      {
+        "key": "language",
+        "type": "select",
+        "label": "Two letter key for the language to be used, if omitted the widget will use the browser language. Fallback is `en`",
+        "required": false,
+        "options": {
+          "values": [
+            "en",
+            "it"
+          ],
+          "default": "en"
+        }
+      },
+      {
+        "key": "legend-hide-threshold",
+        "type": "bool",
+        "label": "Hide legend threshold values",
+        "required": false,
+        "options": {
+          "default": false
+        }
+      },
+      {
+        "key": "style",
+        "type": "text",
+        "label": "CSS style definition",
+        "required": false,
+        "options": {
+          "default": "--color-primary: #0068B4; --color-primary-rgb: 0, 104, 180; --color-secondary: #00A767; --color-tertiary: #6792AA; --color-text: #333333; --color-background: #FFFFFF; --color-footer: #0068B4; --map-line-color: #3a9c77;   --color-air-good: #50f0e6; --color-air-good-contrast: #333333; --color-air-fair: #50ccaa; --color-air-fair-contrast: #EEE; --color-air-moderate: #f0e641; --color-air-moderate-contrast: #333333; --color-air-poor: #ff5050; --color-air-poor-contrast: #EEE; --color-air-very-poor: #960032; --color-air-very-poor-contrast: #EEE; --color-air-extremely-poor: #7d2181; --color-air-extremely-poor-contrast: #EEE; --color-air-unknown: #A1A1A1; --scrollbar-color: initial; --scrollbar-bg: initial; "
+        }
+      }
+    ]
+  }
+}

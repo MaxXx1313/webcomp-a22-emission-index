@@ -1,0 +1,393 @@
+/*
+ * SPDX-FileCopyrightText: 2025 NOI Techpark <digital@noi.bz.it>
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+:host {
+
+  /**
+   * @prop --color-primary: Primary color
+   */
+  --color-primary: #0068B4;
+  /**
+   * @prop --color-primary-rgb: Primary color in RGB format
+   */
+  --color-primary-rgb: 0, 104, 180;
+  /**
+   * @prop --color-secondary: Secondary color
+   */
+  --color-secondary: #00A767;
+  /**
+   * @prop --color-tertiary: Third color
+   */
+  --color-tertiary: #6792AA;
+
+  /**
+   * @prop --color-text: Text color
+   */
+  --color-text: #333333;
+  /**
+   * @prop --color-background: Background color
+   */
+  --color-background: #FFFFFF;
+  /**
+   * @prop --color-footer: Footer background color
+   */
+  --color-footer: #0068B4;
+
+  /**
+   * @prop --map-line-color: Map line color
+   */
+  --map-line-color: #3a9c77;
+
+
+  /**
+   * @prop --color-air-good: Color for 'good' air quality
+   */
+  --color-air-good: #50f0e6;
+  /**
+   * @prop --color-air-very-good-contrast: Contrast color for 'good' air quality
+   */
+  --color-air-good-contrast: #333333;
+
+  /**
+   * @prop --color-air-fair: Color for 'fair' air quality
+   */
+  --color-air-fair: #50ccaa;
+  /**
+   * @prop --color-air-fair-contrast: Contrast color for 'fair' air quality
+   */
+  --color-air-fair-contrast: #EEE;
+
+  /**
+   * @prop --color-air-moderate: Color for 'moderate' air quality
+   */
+  --color-air-moderate: #f0e641;
+  /**
+   * @prop --color-air-moderate-contrast: Contrast color for 'moderate' air quality
+   */
+  --color-air-moderate-contrast: #333333;
+
+  /**
+   * @prop --color-air-poor: Color for 'poor' air quality
+   */
+  --color-air-poor: #ff5050;
+  /**
+   * @prop ---color-air-poor-contrast: Contrast color for 'poor' air quality
+   */
+  --color-air-poor-contrast: #EEE;
+
+  /**
+   * @prop --color-air-very-poor: Color for 'very poor' air quality
+   */
+  --color-air-very-poor: #960032;
+  /**
+   * @prop ---color-air-very-poor-contrast: Contrast color for 'very poor' air quality
+   */
+  --color-air-very-poor-contrast: #EEE;
+
+  /**
+   * @prop --color-air-extremely-poor: Color for 'extremely poor' air quality
+   */
+  --color-air-extremely-poor: #7d2181;
+  /**
+   * @prop ---color-air-extremely-poor-contrast: Contrast color for 'extremely poor' air quality
+   */
+  --color-air-extremely-poor-contrast: #EEE;
+
+  /**
+   * @prop --color-air-unknown: Color for unknown/missing air quality
+   */
+  --color-air-unknown: #A1A1A1;
+
+  /**
+   * @prop --scrollbar-color: Scrollbar thumb color
+   */
+  --scrollbar-color: initial;
+  /**
+   * @prop --scrollbar-bg: Scrollbar background color
+   */
+  --scrollbar-bg: initial;
+}
+
+:host {
+  height: 100%;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  font-family: inherit;
+  min-height: 600px;
+
+  background: var(--color-background);
+}
+
+:host(.layout--mobile) .layout__content {
+  flex-direction: column-reverse;
+}
+
+.layout__content {
+  flex: 1;
+
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.layout__list {
+  flex: 0 0 350px;
+}
+
+:host(.layout--mobile) .layout__list {
+  flex: 0 0 auto;
+}
+
+.layout__center {
+  position: relative;
+  flex: 1;
+}
+
+.layout__footer {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+
+/** MAP **/
+noi-map {
+  height: 100%;
+  width: 100%;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  font-size: 1em;
+  line-height: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  padding: 0;
+  border-radius: 0;
+
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  line-height: 1;
+}
+
+.leaflet-popup-tip-container {
+  margin-top: -2px;
+}
+
+.leaflet-popup-tip {
+  border: 2px solid var(--color-primary);
+  margin: -12px auto 0;
+  background: var(--color-background);
+}
+
+/** POPUP **/
+.popup {
+  height: 100%;
+  box-sizing: border-box;
+  /*padding: 20px;*/
+  background: var(--color-background);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+}
+
+
+.popup__title {
+  font-weight: 500;
+  font-size: 1em;
+
+  display: flex;
+  align-items: stretch;
+  /*gap: 8px;*/
+}
+
+.popup__title-text {
+  padding: 4px 8px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.popup__title-box {
+  width: 50px;
+  min-height: 50px;
+  background: currentColor;
+}
+
+.popup__values {
+  font-size: 0.75em;
+  padding: 8px;
+}
+
+.popup__values-label {
+  color: var(--color-tertiary);
+}
+
+.popup__values-value {
+  color: var(--color-secondary);
+}
+
+.popup__date {
+  font-size: 0.75em;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+  white-space: nowrap;
+  margin-right: 20px; /* this helps to fix leaflet popup size, as embedded margins are removed */
+  color: var(--color-tertiary);
+}
+
+.popup__date noi-icon {
+  flex-shrink: 0;
+}
+
+.popup__border {
+  border-bottom: 1px solid var(--color-primary);
+}
+
+/** Map **/
+.noi-map-line {
+  stroke: var(--map-line-color);
+  stroke-width: 5px;
+}
+
+.noi-marker {
+  line-height: 0;
+  font-size: 1em;
+  height: 24px;
+  width: 24px;
+  background: currentColor;
+  border-radius: 50%;
+  border: 2px solid var(--color-background);
+  /*position: relative; < affects icon position */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noi-marker noi-icon {
+  /*color: #0068B4;*/
+  color: currentColor;
+}
+
+/*
+.noi-marker.selected .noi-marker__label {
+  background-color: var(--map-marker-color);
+  color: var(--map-marker-color-bg);
+}
+ */
+
+/** footer **/
+.legend {
+  padding: 8px 12px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  background: var(--color-footer);
+  color: var(--color-text);
+}
+
+.legend__item {
+  padding: 4px;
+  background: currentColor;
+  display: flex;
+  min-height: 1em;
+
+  align-items: center;
+  /* text-align: center; */
+  justify-content: center;
+}
+
+.legend__item-content {
+  text-align: center;
+}
+:host(.layout--mobile) .legend__item-content {
+  display: none;
+}
+
+.legend__item-threshold {
+  display: none;
+}
+.legend.legend--threshold .legend__item-threshold {
+  display: initial;
+}
+:host(.layout--mobile) .legend.legend--threshold .legend__item-threshold {
+  display: none;
+}
+
+
+.legend__item-threshold-mobile {
+  text-align: center;
+  display: none;
+  font-size: 0.75em;
+  opacity: 0.8;
+}
+:host(.layout--mobile) .legend.legend--threshold .legend__item-threshold-mobile {
+  display: initial;
+}
+
+
+/** air quality **/
+.air-quality--0 {
+  color: var(--color-air-unknown);
+}
+
+.air-quality--1 {
+  color: var(--color-air-good);
+}
+
+.air-quality--2 {
+  color: var(--color-air-fair);
+}
+
+.air-quality--3 {
+  color: var(--color-air-moderate);
+}
+
+.air-quality--4 {
+  color: var(--color-air-poor);
+}
+
+.air-quality--5 {
+  color: var(--color-air-very-poor);
+}
+
+.air-quality--6 {
+  color: var(--color-air-extremely-poor);
+}
+
+/** air quality contrast **/
+.air-quality-contrast--1 {
+  color: var(--color-air-good-contrast);
+}
+
+.air-quality-contrast--2 {
+  color: var(--color-air-fair-contrast);
+}
+
+.air-quality-contrast--3 {
+  color: var(--color-air-moderate-contrast);
+}
+
+.air-quality-contrast--4 {
+  color: var(--color-air-poor-contrast);
+}
+
+.air-quality-contrast--5 {
+  color: var(--color-air-very-poor-contrast);
+}
+
+.air-quality-contrast--6 {
+  color: var(--color-air-extremely-poor-contrast);
+}
