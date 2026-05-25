@@ -35,7 +35,7 @@ SPDX-License-Identifier: CC0-1.0
 
 ### Used by
 
- - [noi-a22-air-quality](../../public-components/air-quality)
+ - [noi-a22-air-quality](../../public-components/a22-emission-index)
 
 ### Graph
 ```mermaid

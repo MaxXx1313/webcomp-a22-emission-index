@@ -1,8 +1,8 @@
 [
   {
-    "name": "a22-air-quality",
-    "entryPoint": "dist/components/noi-a22-air-quality.js",
-    "outputDir": "dist/bundle/noi-a22-air-quality",
+    "name": "a22-emission-index",
+    "entryPoint": "dist/components/noi-a22-emission-index.js",
+    "outputDir": "dist/bundle/noi-a22-emission-index",
     "copy": [
       {
         "src": "assets/data_a22.json",

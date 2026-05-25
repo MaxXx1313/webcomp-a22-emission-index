@@ -20,11 +20,11 @@ import { AirQualityShort } from "../../data/air-quality/AirQualityShort";
  * @part popup - Popup dialog
  */
 @Component({
-  tag: 'noi-a22-air-quality',
-  styleUrl: 'air-quality.css',
+  tag: 'noi-a22-emission-index',
+  styleUrl: 'emission-index.css',
   shadow: true,
 })
-export class AirQualityComponent implements StencilComponent {
+export class EmissionIndexComponent implements StencilComponent {
 
   /**
    * Language

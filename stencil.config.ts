@@ -7,7 +7,7 @@ import { Config } from '@stencil/core';
 // https://stenciljs.com/docs/config
 
 export const config: Config = {
-  namespace: 'noi-a22-air-quality',
+  namespace: 'noi-a22-emission-index',
   // buildEs5: true,
   // hashFileNames: false,
   // globalStyle: 'src/global/app.css',
@@ -16,7 +16,7 @@ export const config: Config = {
   bundles: [
     {
       components: [
-        'noi-a22-air-quality'
+        'noi-a22-emission-index'
       ]
     },
   ],

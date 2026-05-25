@@ -4,11 +4,11 @@ SPDX-FileCopyrightText: NOI Techpark <digital@noi.bz.it>
 SPDX-License-Identifier: CC0-1.0
 -->
 
-# Brennerlec air quality
+# Brennerlec emission index
 
-[![REUSE Compliance](https://github.com/noi-techpark/webcomp-a22-air-quality/actions/workflows/reuse.yml/badge.svg)](https://github.com/noi-techpark/odh-docs/wiki/REUSE#badges)
-[![REUSE status](https://api.reuse.software/badge/github.com/noi-techpark/webcomp-a22-air-quality)](https://api.reuse.software/info/github.com/noi-techpark/webcomp-a22-air-quality)
-[![CI/CD](https://github.com/noi-techpark/webcomp-a22-air-quality/actions/workflows/main.yml/badge.svg)](https://github.com/noi-techpark/webcomp-a22-air-quality/actions/workflows/main.yml)
+[![REUSE Compliance](https://github.com/noi-techpark/webcomp-a22-emission-index/actions/workflows/reuse.yml/badge.svg)](https://github.com/noi-techpark/odh-docs/wiki/REUSE#badges)
+[![REUSE status](https://api.reuse.software/badge/github.com/noi-techpark/webcomp-a22-emission-index)](https://api.reuse.software/info/github.com/noi-techpark/webcomp-a22-emission-index)
+[![CI/CD](https://github.com/noi-techpark/webcomp-a22-emission-index/actions/workflows/main.yml/badge.svg)](https://github.com/noi-techpark/webcomp-a22-emission-index/actions/workflows/main.yml)
 
 A responsive webcomponent for showing travel times on Brennerlec A22 road
 
@@ -65,13 +65,13 @@ A responsive webcomponent for showing travel times on Brennerlec A22 road
 Include the web-component JS wile located in `/www` folder
 
 ```html
-<script type="module" src="./noi-a22-air-quality.js"></script>
+<script type="module" src="./noi-a22-emission-index.js"></script>
 ```
 
 Define the web component like this:
 
 ```html
-  <noi-a22-air-quality></noi-a22-air-quality>
+  <noi-a22-emission-index></noi-a22-emission-index>
 ```
 
 You may adjust the size and font of the component with regular CSS properties.
@@ -115,7 +115,7 @@ The component supports the following variables to adjust the appearance.
 Here is an example of dark mode styles:
 
 ```css
-noi-a22-air-quality.dark {
+noi-a22-emission-index.dark {
   font-family: cursive;
   outline: 1px solid red;
 
@@ -150,13 +150,13 @@ noi-a22-air-quality.dark {
   --color-air-extremely-poor-contrast: #EEE;
 }
 
-noi-a22-air-quality.dark::part(marker){
+noi-a22-emission-index.dark::part(marker){
   background: #333;
 
   border: 1px solid currentColor;
   border-radius: 50%;
 }
-noi-a22-air-quality.dark::part(marker-icon){
+noi-a22-emission-index.dark::part(marker-icon){
   color: currentColor;
 }
 ```
@@ -338,13 +338,13 @@ For a ready to use Docker environment with all prerequisites already installed a
 Get a copy of the repository:
 
 ```bash
-git clone https://github.com/noi-techpark/webcomp-a22-air-quality.git
+git clone https://github.com/noi-techpark/webcomp-a22-emission-index.git
 ```
 
 Change directory:
 
 ```bash
-cd webcomp-a22-air-quality/
+cd webcomp-a22-emission-index/
 ```
 
 ### Dependencies

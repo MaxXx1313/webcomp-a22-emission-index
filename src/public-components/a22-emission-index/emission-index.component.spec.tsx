@@ -6,16 +6,16 @@
 import "../../mocks";
 
 import { h } from '@stencil/core';
-import { AirQualityComponent } from "./air-quality.component";
+import { EmissionIndexComponent } from "./emission-index.component";
 import { newSpecPage } from "@stencil/core/testing";
 
 describe('noi-a22-air-quality', () => {
   it('should render component', async () => {
 
-    AirQualityComponent.prototype._watchSize = () => null; // no ResizeObserver in mock
+    EmissionIndexComponent.prototype._watchSize = () => null; // no ResizeObserver in mock
 
     const page = await newSpecPage({
-      components: [AirQualityComponent],
+      components: [EmissionIndexComponent],
       template: () => (<noi-a22-air-quality></noi-a22-air-quality>),
     });
 

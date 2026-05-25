@@ -24,17 +24,17 @@ SPDX-License-Identifier: CC0-1.0
     &lt;script type="module" src="./app.esm.js"&gt;&lt;/script&gt;
     &lt;script nomodule src="./app.js"&gt;&lt;/script&gt;
 
-    &lt;noi-a22-air-quality&gt;&lt;/noi-a22-air-quality&gt;
+    &lt;noi-a22-emission-index&gt;&lt;/noi-a22-emission-index&gt;
   </code></pre>
 
 
   Output:
-  <script type="module" src="./noi-a22-air-quality.esm.js"></script>
-  <script nomodule src="./noi-a22-air-quality.js"></script>
+  <script type="module" src="./noi-a22-emission-index.esm.js"></script>
+  <script nomodule src="./noi-a22-emission-index.js"></script>
 
   <!-- Set the attribute "title" and refer to it as property in JS -->
   <div style="display: flex; justify-content: center">
-    <noi-a22-air-quality id="acqua" style="height: 600px"></noi-a22-air-quality>
+    <noi-a22-emission-index id="acqua" style="height: 600px"></noi-a22-emission-index>
   </div>
 
 
@@ -71,12 +71,12 @@ SPDX-License-Identifier: CC0-1.0
         rel="stylesheet">
 
   <style>
-    noi-a22-air-quality {
+    noi-a22-emission-index {
       font-family: "Roboto", serif;
       outline: 1px solid red;
     }
 
-    noi-a22-air-quality.dark {
+    noi-a22-emission-index.dark {
       font-family: cursive;
       outline: 1px solid red;
 
@@ -111,13 +111,13 @@ SPDX-License-Identifier: CC0-1.0
       --color-air-extremely-poor-contrast: #EEE;
     }
 
-    noi-a22-air-quality.dark::part(marker){
+    noi-a22-emission-index.dark::part(marker){
       background: #333;
 
       border: 1px solid currentColor;
       border-radius: 50%;
     }
-    noi-a22-air-quality.dark::part(marker-icon){
+    noi-a22-emission-index.dark::part(marker-icon){
       color: currentColor;
     }
   </style>
