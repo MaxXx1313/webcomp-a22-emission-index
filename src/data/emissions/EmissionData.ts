@@ -4,8 +4,9 @@
 
 
 import { Coordinate, Datatype, Measurement, Station } from "../types-v1-common";
+import { LatLngExpression } from "leaflet";
 
-export type EmissionDataLevel = "low";
+export type EmissionDataLevel = 'low' | 'medium' | 'high';
 export type EmissionDataType = 'CO2-emissions-impact' | 'NOx-emissions-impact';
 
 export type EmissionData_Flat =
@@ -20,6 +21,7 @@ export type EmissionData_Flat =
  *
  */
 export interface EmissionData {
+  coordinate: LatLngExpression;
 
   station: {
     scode: string;

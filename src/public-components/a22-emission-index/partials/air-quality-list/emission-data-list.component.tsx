@@ -75,7 +75,7 @@ export class EmissionDataListComponent implements StencilComponent {
     const searchToken = prepareSearchString(this.searchString);
     this.stationArrFiltered = [];
     for (const wc of this.stationArr) {
-      const wcToken = prepareSearchString(wc.sname);
+      const wcToken = prepareSearchString(wc.station.sname);
       if (wcToken.includes(searchToken)) {
         this.stationArrFiltered.push(wc);
       }
@@ -103,23 +103,28 @@ export class EmissionDataListComponent implements StencilComponent {
 
   _renderItem(station: EmissionData) {
     let itemClass = 'item';
-    if (this.idSelected === station.scode) {
+    if (this.idSelected === station.station.scode) {
       itemClass += ' item--selected';
     }
     return (<button type="button"
                     class={itemClass}
                     onClick={() => this.itemClick.emit(station)}>
       <div class="item__wrapper">
-        <div class={'item__box air-quality--' + station.value}></div>
+        <div class={'item__box air-quality--' + station.co2?.mvalue}></div>
         <div class="item__inner">
-          <div class="item__title">{station.sname}</div>
+          <div class="item__title">{station.station.sname}</div>
           <div class="item__values">
-            <span class="item__values-label">{this.languageService.translate('app.parameter.no2')} </span>
-            <span class="item__values-value">{this.languageService.translate('app.air.quality--' + station.value)}</span>
+            <span class="item__values-label">{this.languageService.translate('app.parameter.nox')} </span>
+            <span class="item__values-value">{this.languageService.translate('app.air.quality--' + station.nox?.mvalue)}</span>
           </div>
+          <div class="item__values">
+          <span class="item__values-label">{this.languageService.translate('app.parameter.co2')} </span>
+          <span class="item__values-value">{this.languageService.translate('app.air.quality--' + station.co2?.mvalue)}</span>
         </div>
-        <div class=" item__date">{station.validtimeLocalized}</div>
       </div>
-    </button>);
+      <div class=" item__date">{station.co2?.mvalidtime}</div>
+    </div>
+  </button>)
+    ;
   }
 }

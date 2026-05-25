@@ -40,6 +40,10 @@ function _reduceData(data: EmissionData_Flat[]): EmissionData[] {
   for (const d of data) {
     if (!_stationHash[d.scode]) {
       _stationHash[d.scode] = {
+        coordinate: {
+          lat: d.scoordinate.y,
+          lng: d.scoordinate.x,
+        },
         station: {
           scode: d.scode,
           stype: d.stype,
