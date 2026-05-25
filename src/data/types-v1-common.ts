@@ -12,44 +12,39 @@ export type DateTimeString = string;
 /**
  * Data received from api
  */
-export interface Datatype {
+export interface Datatype<T, M> {
   tname: string;
   tunit: string;
-  ttype: string;
+  ttype: T | string;
   tdescription: string;
-  /**
-   * Important: Nested objects are not available when you use flat as representation, refer to them directly instead.
-   */
-  tmeasurements: Measurement[];
+  tmeasurements: Measurement<M>[];
 }
 
-export interface Measurement {
-  mvalue: string | number | any;
-  mvalidtime: DateTimeString;
-  mtransactiontime: DateTimeString;
+export interface Measurement<M> {
   /**
-   * Distance in seconds between two measurements
+   * the measured value. Number, string or json object
+   */
+  mvalue: M;
+  /**
+   * timestamp of the measurement
+   */
+  mvalidtime: DateTimeString;
+  /**
+   * update frequency of this timeseries in seconds. Depending on the dataset this might be an approximation
    */
   mperiod: number;
-  /**
-   * Important: Nested objects are not available when you use flat as representation, refer to them directly instead.
-   */
-  mprovenance: Provenance;
+
+  mprovenance?: Provenance;
+  mtransactiontime?: DateTimeString;
 }
 
-
+/**
+ * technical information about the data collection
+ */
 export interface Provenance {
   prname: string;
   prversion: string;
   prlineage: string;
-}
-
-export interface Datatype {
-  tname: string;
-  tunit: string;
-  ttype: string;
-  tdescription: string;
-  tmeasurements: Measurement[];
 }
 
 
@@ -61,10 +56,9 @@ export interface Station {
   sactive: string;
   scoordinate: Coordinate;
   smetadata: any;
-// sparent:Parent;
 }
 
-interface Coordinate {
+export interface Coordinate {
   x: number
   y: number
   srid: number;

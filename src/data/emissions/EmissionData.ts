@@ -3,8 +3,43 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 
-// export type AirQualityLevel = "good" | "fair" | "moderate" | "poor" | "very poor" | "extremely poor";
-// export type AirQuality_Flat = Datatype & Measurement<AirQualityLevel> & Provenance & Station;
+import { Coordinate, Datatype, Measurement, Station } from "../types-v1-common";
+
+export type EmissionDataLevel = "low";
+export type EmissionDataType = 'CO2-emissions-impact' | 'NOx-emissions-impact';
+
+export type EmissionData_Flat =
+  Datatype<EmissionDataType, EmissionDataLevel>
+  & Measurement<EmissionDataLevel>
+  & Station;
+
+// & Provenance & Parent
 
 
-export type EmissionData = any;
+/**
+ *
+ */
+export interface EmissionData {
+
+  station: {
+    scode: string;
+    scoordinate: Coordinate;
+    sname: string;
+    sorigin: "A22" | string;
+    stype: "TrafficSensor" | string;
+  };
+
+  nox?: {
+    tdescription: string;
+    tname: EmissionDataType;
+    mvalidtime: string;
+    mvalue: EmissionDataLevel;
+  };
+
+  co2?: {
+    tdescription: string;
+    tname: EmissionDataType;
+    mvalidtime: string;
+    mvalue: EmissionDataLevel;
+  };
+}
