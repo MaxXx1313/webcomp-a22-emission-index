@@ -5,11 +5,11 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { ViewLayout } from "./data/breakpoints";
+import { ViewLayout } from "./utils/breakpoints";
 import { AirQualityShort } from "./data/air-quality/AirQualityShort";
 import { IconName } from "./blocks/icon/icon.component";
 import { Map } from "leaflet";
-export { ViewLayout } from "./data/breakpoints";
+export { ViewLayout } from "./utils/breakpoints";
 export { AirQualityShort } from "./data/air-quality/AirQualityShort";
 export { IconName } from "./blocks/icon/icon.component";
 export { Map } from "leaflet";

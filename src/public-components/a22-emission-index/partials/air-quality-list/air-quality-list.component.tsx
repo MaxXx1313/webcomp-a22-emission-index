@@ -5,7 +5,7 @@
 import { Component, Element, Event, EventEmitter, forceUpdate, h, Host, Prop, State, Watch } from "@stencil/core";
 import { prepareSearchString } from "../../../../utils/quickSearch";
 import { LanguageDataService } from "../../../../data/language/language-data-service";
-import { getLayoutClass, ViewLayout } from "../../../../data/breakpoints";
+import { getLayoutClass, ViewLayout } from "../../../../utils/breakpoints";
 import { AirQualityShort } from "../../../../data/air-quality/AirQualityShort";
 import { StencilComponent } from "../../../../utils/StencilComponent";
 

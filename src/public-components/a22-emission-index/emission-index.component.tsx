@@ -4,7 +4,7 @@
 
 import { Component, Element, forceUpdate, h, Host, Method, Prop, State, Watch } from "@stencil/core";
 import { DivIcon, LayerGroup, Map, Marker, Polyline, Popup } from 'leaflet';
-import { getLayoutClass, resolveLayoutAuto, ViewLayout } from "../../data/breakpoints";
+import { getLayoutClass, resolveLayoutAuto, ViewLayout } from "../../utils/breakpoints";
 import { LanguageDataService } from "../../data/language/language-data-service";
 import { StencilComponent } from "../../utils/StencilComponent";
 import { AirQualityDataService } from "../../data/air-quality/air-quality-data-service";
