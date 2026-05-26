@@ -37,9 +37,19 @@ export class EmissionsDataService {
 
 function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
 
+  const tsNow = Date.now();
+
   // group stations
   const _stationHash: { [id: string]: EmissionData } = {};
   for (const d of data) {
+
+    const mDate = new Date(d.mvalidtime);
+    const tsRelevant = mDate.getTime() + 2 * d.mperiod * 60 * 1000 / 10 * 24 * 7;
+    if (tsNow > tsRelevant) {
+      // skip old data
+      continue;
+    }
+
     if (!_stationHash[d.scode]) {
       _stationHash[d.scode] = {
         coordinate: {

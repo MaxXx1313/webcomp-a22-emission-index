@@ -294,7 +294,7 @@ export class EmissionIndexComponent implements StencilComponent {
    `;
     });
 
-    return `<div class="popup" part="popup">${stationsHtml}</div>`;
+    return `<div class="popup" part="popup">${stationsHtml.join('')}</div>`;
   }
 
   _renderFooter() {
