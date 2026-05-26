@@ -22,6 +22,7 @@ export type EmissionData_Flat =
  */
 export interface EmissionData {
   coordinate: LatLngExpression;
+  level: EmissionDataLevel;
 
   station: {
     scode: string;

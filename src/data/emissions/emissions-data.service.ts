@@ -7,7 +7,7 @@
 import { ListDataResponse } from "../ListResponse";
 import { buildUrl } from "../../utils/url";
 import { getAssetPath } from "../../utils/asset-path";
-import { EmissionData, EmissionData_Flat } from "./EmissionData";
+import { EmissionData, EmissionData_Flat, EmissionDataLevel } from "./EmissionData";
 
 const ORIGIN = 'webcomp-brennerlec';
 
@@ -44,6 +44,7 @@ function _reduceData(data: EmissionData_Flat[]): EmissionData[] {
           lat: d.scoordinate.y,
           lng: d.scoordinate.x,
         },
+        level: '' as any,
         station: {
           scode: d.scode,
           stype: d.stype,
@@ -83,5 +84,25 @@ function _reduceData(data: EmissionData_Flat[]): EmissionData[] {
     }
   }
 
-  return Object.values(_stationHash);
+  const stationArr = Object.values(_stationHash);
+  for (const s of stationArr) {
+    s.level = _calculateStationLevel(s);
+  }
+  return stationArr;
+}
+
+const _levels_asc: EmissionDataLevel[] = [
+  'low',
+  'medium',
+  'high',
+];
+
+function _calculateStationLevel(station: EmissionData): EmissionData['level'] {
+  const levels = [
+    station.nox?.mvalue,
+    station.co2?.mvalue,
+  ].map(v => _levels_asc.indexOf(v))
+    .filter(v => v >= 0);
+  const maxLevel = Math.max(0, ...levels);
+  return _levels_asc[maxLevel];
 }
