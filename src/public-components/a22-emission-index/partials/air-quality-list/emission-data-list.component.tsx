@@ -118,11 +118,11 @@ export class EmissionDataListComponent implements StencilComponent {
           <div class="item__title">{station.station.sname}</div>
           <div class="item__values">
             <span class="item__values-label">{this.languageService.translate('app.parameter.nox')} </span>
-            <span class="item__values-value">{this.languageService.translate('app.air.quality--' + station.nox?.mvalue)}</span>
+            <span class="item__values-value">{this.languageService.translate('pollution--' + station.nox?.mvalue)}</span>
           </div>
           <div class="item__values">
           <span class="item__values-label">{this.languageService.translate('app.parameter.co2')} </span>
-          <span class="item__values-value">{this.languageService.translate('app.air.quality--' + station.co2?.mvalue)}</span>
+          <span class="item__values-value">{this.languageService.translate('pollution--' + station.co2?.mvalue)}</span>
         </div>
       </div>
       <div class=" item__date">{station.co2?.mvalidtime}</div>

@@ -272,7 +272,7 @@ export class EmissionIndexComponent implements StencilComponent {
       <div class="popup__border"></div>
       <div class="popup__values">
         <span class="popup__values-label">${this.languageService.translate('app.parameter.nox')} </span>
-        <span class="popup__values-value">${this.languageService.translate('app.air.quality--' + station.nox?.mvalue)}</span>
+        <span class="popup__values-value">${this.languageService.translate('pollution--' + station.nox?.mvalue)}</span>
       </div>
       <!--
       <div class="popup__date">
@@ -283,7 +283,7 @@ export class EmissionIndexComponent implements StencilComponent {
       <div class="popup__border"></div>
       <div class="popup__values">
         <span class="popup__values-label">${this.languageService.translate('app.parameter.co2')} </span>
-        <span class="popup__values-value">${this.languageService.translate('app.air.quality--' + station.co2?.mvalue)}</span>
+        <span class="popup__values-value">${this.languageService.translate('pollution--' + station.co2?.mvalue)}</span>
       </div>
       <!--
       <div class="popup__date">
