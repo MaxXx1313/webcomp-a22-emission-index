@@ -152,15 +152,13 @@ export class EmissionIndexComponent implements StencilComponent {
       if (this.markerMap[station.station.scode]) {
         // marker already present on the map.
         // there is no update of marker label
-        // also, removing camera is not supported
+        // also, removing markers is not supported
         continue;
       }
 
-      // TODO: marker color
       //// create map marker
       const markerIcon = new DivIcon({
-        // html: `<div class="noi-marker air-quality--${station.value}" part="marker"
-        html: `<div class="noi-marker level--unknown" part="marker"
+        html: `<div class="noi-marker level--${station.level}" part="marker"
             ><noi-icon name="pointer" part="marker-icon"></noi-icon></div>`,
         className: 'noi-marker-leaflet',
         // className: markerID + " icona-multipla-" + nMarkers + " direzione-" + IDTratta.toLowerCase(),
@@ -189,6 +187,8 @@ export class EmissionIndexComponent implements StencilComponent {
     this.selectedMarker = this.markerMap[this.selectedStationId];
     this.selectedStation = this.stationsList.find(wc => wc.station.scode === this.selectedStationId);
 
+    console.log('Station selected:', this.selectedStation);
+
     // add selection
     if (this.selectedMarker) {
       this.selectedMarker.getElement().classList.add('selected');
@@ -196,7 +196,7 @@ export class EmissionIndexComponent implements StencilComponent {
       // popup is destroyed by leaflet when it's closed
       new Popup(this.selectedMarker.getLatLng(), {
         offset: [0, -14],
-        content: this.getPopupHTML(),
+        content: this.getPopupHTML(this.selectedStation),
         closeButton: false, // 'closeButton' is not declared in types
         autoPan: true,
       } as any).openOn(this.map);
@@ -261,30 +261,29 @@ export class EmissionIndexComponent implements StencilComponent {
     );
   }
 
-  getPopupHTML() {
+  getPopupHTML(station: EmissionData) {
     return `<div class="popup" part="popup">
       <div class="popup__title">
-        <span class="popup__title-box level--${this.selectedStation.nox?.mvalue}"></span>
-        <span class="popup__title-box level--${this.selectedStation.co2?.mvalue}"></span>
-        <span class="popup__title-text">${this.selectedStation.station.sname}</span>
+        <span class="popup__title-box level--${station.level}"></span>
+        <span class="popup__title-text">${station.station.sname}</span>
       </div>
       <div class="popup__border"></div>
       <div class="popup__values">
         <span class="popup__values-label">${this.languageService.translate('app.parameter.nox')} </span>
-        <span class="popup__values-value">${this.languageService.translate('app.air.quality--' + this.selectedStation.nox?.mvalue)}</span>
+        <span class="popup__values-value">${this.languageService.translate('app.air.quality--' + station.nox?.mvalue)}</span>
       </div>
       <div class="popup__date">
         <noi-icon name="info"></noi-icon>
-        <span>${this.languageService.translate('app.measureTime')}: ${this.selectedStation.nox?.mvalidtime}</span>
+        <span>${this.languageService.translate('app.measureTime')}: ${station.nox?.mvalidtime}</span>
       </div>
       <div class="popup__border"></div>
       <div class="popup__values">
         <span class="popup__values-label">${this.languageService.translate('app.parameter.co2')} </span>
-        <span class="popup__values-value">${this.languageService.translate('app.air.quality--' + this.selectedStation.co2?.mvalue)}</span>
+        <span class="popup__values-value">${this.languageService.translate('app.air.quality--' + station.co2?.mvalue)}</span>
       </div>
       <div class="popup__date">
         <noi-icon name="info"></noi-icon>
-        <span>${this.languageService.translate('app.measureTime')}: ${this.selectedStation.co2?.mvalidtime}</span>
+        <span>${this.languageService.translate('app.measureTime')}: ${station.co2?.mvalidtime}</span>
       </div>
     </div>`;
   }
