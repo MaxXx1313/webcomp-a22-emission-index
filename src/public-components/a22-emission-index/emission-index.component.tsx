@@ -8,7 +8,7 @@ import { getLayoutClass, resolveLayoutAuto, ViewLayout } from "../../utils/break
 import { LanguageDataService } from "../../data/language/language-data-service";
 import { StencilComponent } from "../../utils/StencilComponent";
 import { EmissionsDataService } from "../../data/emissions/emissions-data.service";
-import { EmissionData } from "../../data/emissions/EmissionData";
+import { EmissionCluster, EmissionData } from "../../data/emissions/EmissionData";
 
 /**
  * Road air quality component
@@ -57,10 +57,10 @@ export class EmissionIndexComponent implements StencilComponent {
   selectedMarker: Marker = null;
 
   @State()
-  stationsList: EmissionData[] | null = [];
+  stationsList: EmissionCluster[] | null = [];
 
   @State()
-  selectedStation: EmissionData = null;
+  selectedStation: EmissionCluster = null;
 
   @Element() el: HTMLElement;
 
@@ -145,11 +145,11 @@ export class EmissionIndexComponent implements StencilComponent {
   _recalculateMarkers() {
     for (const station of this.stationsList) {
 
-      if (!station.station.scode) {
+      if (!station.uid) {
         console.warn('Item skipped: missing camera ID');
         continue;
       }
-      if (this.markerMap[station.station.scode]) {
+      if (this.markerMap[station.uid]) {
         // marker already present on the map.
         // there is no update of marker label
         // also, removing markers is not supported
@@ -168,9 +168,9 @@ export class EmissionIndexComponent implements StencilComponent {
       });
 
       const marker = new Marker(station.coordinate, {icon: markerIcon});
-      this.markerMap[station.station.scode] = marker;
+      this.markerMap[station.uid] = marker;
       marker.addEventListener('click', () => {
-        this._selectStation(station.station.scode);
+        this._selectStation(station.uid);
       });
       this.markersLayer.addLayer(marker);
     }
@@ -185,7 +185,7 @@ export class EmissionIndexComponent implements StencilComponent {
     // assign new data
     this.selectedStationId = stationId;
     this.selectedMarker = this.markerMap[this.selectedStationId];
-    this.selectedStation = this.stationsList.find(wc => wc.station.scode === this.selectedStationId);
+    this.selectedStation = this.stationsList.find(wc => wc.uid === this.selectedStationId);
 
     console.log('Station selected:', this.selectedStation);
 
@@ -209,8 +209,8 @@ export class EmissionIndexComponent implements StencilComponent {
     this._selectStation(null);
   }
 
-  itemClick(event: CustomEvent<EmissionData>) {
-    this._selectStation(event.detail.station.scode);
+  itemClick(event: CustomEvent<EmissionCluster>) {
+    this._selectStation(event.detail.uid);
   }
 
   @Watch('layout')
@@ -261,8 +261,10 @@ export class EmissionIndexComponent implements StencilComponent {
     );
   }
 
-  getPopupHTML(station: EmissionData) {
-    return `<div class="popup" part="popup">
+  getPopupHTML(cluster: EmissionCluster) {
+    // const station = cluster.stations[0];
+    const stationsHtml = cluster.stations.map(station => {
+    return `
       <div class="popup__title">
         <span class="popup__title-box level--${station.level}"></span>
         <span class="popup__title-text">${station.station.sname}</span>
@@ -272,20 +274,27 @@ export class EmissionIndexComponent implements StencilComponent {
         <span class="popup__values-label">${this.languageService.translate('app.parameter.nox')} </span>
         <span class="popup__values-value">${this.languageService.translate('app.air.quality--' + station.nox?.mvalue)}</span>
       </div>
+      <!--
       <div class="popup__date">
         <noi-icon name="info"></noi-icon>
         <span>${this.languageService.translate('app.measureTime')}: ${station.nox?.mvalidtime}</span>
       </div>
+      -->
       <div class="popup__border"></div>
       <div class="popup__values">
         <span class="popup__values-label">${this.languageService.translate('app.parameter.co2')} </span>
         <span class="popup__values-value">${this.languageService.translate('app.air.quality--' + station.co2?.mvalue)}</span>
       </div>
+      <!--
       <div class="popup__date">
         <noi-icon name="info"></noi-icon>
         <span>${this.languageService.translate('app.measureTime')}: ${station.co2?.mvalidtime}</span>
       </div>
-    </div>`;
+      -->
+   `;
+    });
+
+    return `<div class="popup" part="popup">${stationsHtml}</div>`;
   }
 
   _renderFooter() {

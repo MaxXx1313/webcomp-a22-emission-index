@@ -4,7 +4,7 @@
 
 
 import { Coordinate, Datatype, Measurement, Station } from "../types-v1-common";
-import { LatLngExpression } from "leaflet";
+import { LatLngExpression, LatLngLiteral } from "leaflet";
 
 export type EmissionDataLevel = 'low' | 'medium' | 'high';
 export type EmissionDataType = 'CO2-emissions-impact' | 'NOx-emissions-impact';
@@ -20,8 +20,18 @@ export type EmissionData_Flat =
 /**
  *
  */
+export interface EmissionCluster {
+  uid: string;
+  coordinate: LatLngLiteral;
+  level: EmissionDataLevel;
+  stations: EmissionData[];
+}
+
+/**
+ *
+ */
 export interface EmissionData {
-  coordinate: LatLngExpression;
+  coordinate: LatLngLiteral;
   level: EmissionDataLevel;
 
   station: {
@@ -32,17 +42,13 @@ export interface EmissionData {
     stype: "TrafficSensor" | string;
   };
 
-  nox?: {
-    tdescription: string;
-    tname: EmissionDataType;
-    mvalidtime: string;
-    mvalue: EmissionDataLevel;
-  };
+  nox?: EmissionMeasurement;
+  co2?: EmissionMeasurement;
+}
 
-  co2?: {
-    tdescription: string;
-    tname: EmissionDataType;
-    mvalidtime: string;
-    mvalue: EmissionDataLevel;
-  };
+export interface EmissionMeasurement {
+  tdescription: string;
+  tname: EmissionDataType;
+  mvalidtime: string;
+  mvalue: EmissionDataLevel;
 }
