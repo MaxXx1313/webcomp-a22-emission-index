@@ -364,12 +364,21 @@ export class EmissionIndexComponent implements StencilComponent {
             ${this.languageService.translate('pollution--' + (station.nox?.mvalue || 'unknown'))}
           </span>
         </div>
+        <div class="emission-date">
+            ${station.nox.formattedDate}
+        </div>
+        <div class="emission-spacer"></div>
+
         <div class="emission">
           <span class="emission__label">${this.languageService.translate('app.parameter.co2')} </span>
           <span class="emission__value level--${station.co2?.mvalue}">
             ${this.languageService.translate('pollution--' + (station.co2?.mvalue || 'unknown'))}
           </span>
         </div>
+        <div class="emission-date">
+            ${station.co2.formattedDate}
+        </div>
+        <div class="emission-spacer"></div>
     `;
   }
 

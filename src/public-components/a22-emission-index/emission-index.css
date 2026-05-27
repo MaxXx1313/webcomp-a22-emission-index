@@ -414,6 +414,8 @@ noi-map {
 .lane__content {
   display: grid;
   grid-template-columns: 1.5em 1fr;
+  gap: 0.5ch;
+  padding-right: 4px;
   align-items: center;
   white-space: nowrap;
 }
@@ -431,7 +433,7 @@ noi-map {
 /* emission value */
 .emission {
   font-size: 0.75em;
-  padding: 8px;
+  padding-bottom: 4px;
 }
 
 .emission__label {
@@ -439,4 +441,15 @@ noi-map {
 }
 
 .emission__value {
+}
+
+.emission-date {
+  padding-bottom: 4px;
+  font-size: 0.5em;
+  color: var(--color-tertiary);
+  opacity: 0.7;
+}
+
+.emission-spacer {
+  height: 4px;
 }

@@ -59,4 +59,6 @@ export interface EmissionMeasurement {
   tname: EmissionDataType;
   mvalidtime: string;
   mvalue: EmissionDataLevel;
+
+  formattedDate: string;
 }

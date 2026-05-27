@@ -76,6 +76,8 @@ function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
           tdescription: d.tdescription,
           mvalue: d.mvalue,
           mvalidtime: d.mvalidtime,
+
+          formattedDate: formatDate(d.mvalidtime),
         };
         break;
 
@@ -88,6 +90,8 @@ function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
           tdescription: d.tdescription,
           mvalue: d.mvalue,
           mvalidtime: d.mvalidtime,
+
+          formattedDate: formatDate(d.mvalidtime),
         };
         break;
       default:
@@ -204,4 +208,23 @@ function _calculateStationLevel(station: EmissionData): EmissionData['level'] {
     .filter(v => v >= 0);
   const maxLevel = Math.max(0, ...levels);
   return _levels_asc[maxLevel];
+}
+
+function formatDate(dateStr: string) {
+
+  try {
+    const date = new Date(dateStr);
+
+    const dateFormatted = new Intl.DateTimeFormat(navigator.language, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+    }).format(date);
+    return dateFormatted;
+  } catch (e) {
+    console.warn('Invalid date: ', dateStr);
+    return dateStr;
+  }
 }
