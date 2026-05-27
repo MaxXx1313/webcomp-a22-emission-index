@@ -38,6 +38,13 @@ export class IconComponent {
                 fill="currentColor"/>
         </svg>);
 
+      case 'menu':
+        return (<svg xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32"
+                  d="M80 160h352M80 256h352M80 352h352"/>
+          </svg>
+        );
+
       case 'stations':
         return (<svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd"

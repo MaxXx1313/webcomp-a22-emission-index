@@ -65,6 +65,9 @@ export class EmissionIndexComponent implements StencilComponent {
   @State()
   selectedCluster: EmissionCluster = null;
 
+  @State()
+  isMenuOpened = false;
+
   @Element() el: HTMLElement;
 
   airQualityDataService: EmissionsDataService;
@@ -240,6 +243,10 @@ export class EmissionIndexComponent implements StencilComponent {
     }
   }
 
+  _toggleMenu(){
+    this.isMenuOpened = !this.isMenuOpened;
+  }
+
 
   render() {
     return (
@@ -250,6 +257,13 @@ export class EmissionIndexComponent implements StencilComponent {
                                   stationArr={this.stationsList}
                                   onItemClick={e => this.itemClick(e)}></noi-emission-data-list>
           <div class="layout__center">
+
+            <div class="menu-button-wrapper">
+              <noi-button class="menu-button" onClick={() => this._toggleMenu()}>
+                <noi-icon name="menu"></noi-icon>
+              </noi-button>
+            </div>
+
             <noi-map part="map" onMapReady={e => this.mapReady(e)}></noi-map>
           </div>
         </div>

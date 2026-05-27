@@ -19,6 +19,8 @@
   overflow: hidden;
   user-select: none;
   font-size: inherit;
+  height: 100%;
+  width: 100%;
 
   /**
    * @prop --color: Text color
