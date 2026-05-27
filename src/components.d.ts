@@ -65,7 +65,6 @@ export namespace Components {
      */
     interface NoiEmissionDataList {
         "idSelected": string;
-        "layout": ViewLayout;
         "stationArr": EmissionData[] | null;
     }
     /**
@@ -303,7 +302,6 @@ declare namespace LocalJSX {
      */
     interface NoiEmissionDataList {
         "idSelected"?: string;
-        "layout"?: ViewLayout;
         "onItemClick"?: (event: NoiEmissionDataListCustomEvent<EmissionData>) => void;
         "stationArr"?: EmissionData[] | null;
     }

@@ -247,8 +247,6 @@ export class EmissionIndexComponent implements StencilComponent {
         <div class="layout__content">
           <noi-emission-data-list class="layout__list"
                                   part="list"
-                                  layout={this.layoutResolved}
-                                  idSelected={this.selectedClusterId}
                                   stationArr={this.stationsList}
                                   onItemClick={e => this.itemClick(e)}></noi-emission-data-list>
           <div class="layout__center">

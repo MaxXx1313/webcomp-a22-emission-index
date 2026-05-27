@@ -17,10 +17,6 @@
   flex-direction: column;
 }
 
-:host(.layout--mobile) {
-  min-height: 199px;
-}
-
 
 .title-wrapper {
   margin-bottom: 16px;
@@ -59,12 +55,6 @@
   scrollbar-color: var(--scrollbar-color) var(--scrollbar-bg);
 }
 
-:host(.layout--mobile) .list {
-  display: flex;
-  overflow-x: auto;
-  gap: 5px;
-}
-
 
 /*  button */
 .item {
@@ -85,79 +75,17 @@
   font-size: 1em;
 }
 
-:host(.layout--mobile) .item {
-  flex: 0 0 120px;
-  /*flex: 0 0 140px;*/
-  border-bottom-width: 0;
-}
-
 .item__wrapper {
+  border-left: 1.5em solid currentColor;
+  padding-left: 8px;
+}
+
+.item__title {
   overflow: hidden;
-  display: flex;
-  gap: 8px;
-  align-items: stretch;
-  height: 100%;
-}
-
-:host(.layout--mobile) .item__wrapper {
-  flex-direction: column;
-}
-
-.item__box {
-  flex: 0 0 54px;
-  background: currentColor;
-}
-
-:host(.layout--mobile) .item__wrapper {
-  flex: 0 0 40px;
-}
-
-.item__inner {
-  padding: 2px 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-:host(.layout--mobile) .item__inner {
-  padding: 0 6px;
-}
-
-.item__values {
-  font-size: 0.75em;
-}
-
-.item__values-label {
-  color: var(--color-tertiary);
-}
-
-.item__values-value {
-  color: var(--color-secondary);
-}
-
-.item__date {
-  padding: 2px 6px;
-  font-size: 0.75em;
-  color: var(--color-tertiary);
-  position: relative;
-}
-
-:host(.layout--mobile) .item__date {
-  border-bottom: 2px solid var(--color-primary);
-}
-
-:host(.layout--mobile) .item__date::before {
-  content: ' ';
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-
-  background: var(--color-tertiary);
-  opacity: 0.3;
+  font-size: 1em;
+  font-weight: 500;
+  color: var(--color-text);
+  padding-bottom: 4px;
 }
 
 
@@ -168,12 +96,6 @@
   border-color: var(--color-primary);
 }
 
-.item__title {
-  overflow: hidden;
-  font-size: 1em;
-  font-weight: 500;
-  color: var(--color-text);
-}
 
 /**/
 .no-data {
@@ -188,4 +110,29 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
+}
+
+
+/* emission value */
+.emission {
+  font-size: 0.75em;
+  padding-bottom: 4px;
+  display: flex;
+  gap: 0.5ch;
+}
+
+.emission__label {
+  color: var(--color-tertiary);
+}
+
+.emission__value {
+  flex: 1
+}
+
+.emission__date {
+  padding-bottom: 4px;
+  /*font-size: 0.5em;*/
+  font-size: 0.75em;
+  color: var(--color-tertiary);
+  opacity: 0.7;
 }

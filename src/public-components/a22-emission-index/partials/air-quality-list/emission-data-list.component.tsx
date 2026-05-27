@@ -5,7 +5,6 @@
 import { Component, Element, Event, EventEmitter, forceUpdate, h, Host, Prop, State, Watch } from "@stencil/core";
 import { prepareSearchString } from "../../../../utils/quickSearch";
 import { LanguageDataService } from "../../../../data/language/language-data-service";
-import { getLayoutClass, ViewLayout } from "../../../../utils/breakpoints";
 import { StencilComponent } from "../../../../utils/StencilComponent";
 import { EmissionData } from "../../../../data/emissions/EmissionData";
 
@@ -24,9 +23,6 @@ export class EmissionDataListComponent implements StencilComponent {
 
   @Prop({mutable: true})
   idSelected: string = null;
-
-  @Prop({mutable: true})
-  layout: ViewLayout;
 
   @State()
   searchString: string = null;
@@ -83,7 +79,7 @@ export class EmissionDataListComponent implements StencilComponent {
   }
 
   render() {
-    return <Host class={getLayoutClass(this.layout)}>
+    return <Host>
       <div class="title-wrapper">
         <div class="title ellipsis">
           <noi-icon class="title__icon" name="stations"></noi-icon>
@@ -109,21 +105,22 @@ export class EmissionDataListComponent implements StencilComponent {
     }
     return (<button type="button"
                     class={itemClass}
-                    onClick={() => this.itemClick.emit(station)}>
-      <div class="item__wrapper">
-        <div class={'item__box level--' + station.level}></div>
-        <div class="item__inner">
+                    onClick={() => {this.itemClick.emit(station)} }>
+
+      <div class={'item__wrapper level--' + station.level}>
+
           <div class="item__title">{station.station.sname}</div>
-          <div class="item__values">
-            <span class="item__values-label">{this.languageService.translate('app.parameter.nox')} </span>
-            <span class="item__values-value">{this.languageService.translate('pollution--' + station.nox?.mvalue)}</span>
+          <div class="emission">
+            <span class="emission__label">{this.languageService.translate('app.parameter.nox')} </span>
+            <span class={'emission__value level--' + station.level}>{this.languageService.translate('pollution--' + station.nox?.mvalue)} </span>
+            <span class="emission__date">{station.nox?.formattedDate}</span>
           </div>
-          <div class="item__values">
-          <span class="item__values-label">{this.languageService.translate('app.parameter.co2')} </span>
-          <span class="item__values-value">{this.languageService.translate('pollution--' + station.co2?.mvalue)}</span>
-        </div>
-      </div>
-      <div class=" item__date">{station.co2?.mvalidtime}</div>
+
+          <div class="emission">
+            <span class="emission__label">{this.languageService.translate('app.parameter.co2')} </span>
+            <span class={'emission__value level--' + station.level}>{this.languageService.translate('pollution--' + station.co2?.mvalue)} </span>
+            <span class="emission__date">{station.co2?.formattedDate}</span>
+          </div>
     </div>
   </button>)
     ;
