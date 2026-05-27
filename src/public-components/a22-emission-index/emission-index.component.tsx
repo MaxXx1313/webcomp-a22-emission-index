@@ -196,7 +196,7 @@ export class EmissionIndexComponent implements StencilComponent {
       // popup is destroyed by leaflet when it's closed
       new Popup(this.selectedMarker.getLatLng(), {
         offset: [0, -14],
-        content: this.getPopupHTML(this.selectedStation),
+        content: this.getPopupHTML_proposal(this.selectedStation),
         closeButton: false, // 'closeButton' is not declared in types
         autoPan: true,
       } as any).openOn(this.map);
@@ -264,7 +264,7 @@ export class EmissionIndexComponent implements StencilComponent {
   getPopupHTML(cluster: EmissionCluster) {
     // const station = cluster.stations[0];
     const stationsHtml = cluster.stations.map(station => {
-    return `
+      return `
       <div class="popup__title">
         <span class="popup__title-box level--${station.level}"></span>
         <span class="popup__title-text">${station.station.sname}</span>
@@ -297,6 +297,54 @@ export class EmissionIndexComponent implements StencilComponent {
     return `<div class="popup" part="popup">${stationsHtml.join('')}</div>`;
   }
 
+
+  _value(station: EmissionData) {
+    return `
+        <div class="popup__values">
+          <span class="popup__values-label">${this.languageService.translate('app.parameter.nox')} </span>
+          <span class="popup__values-value">${this.languageService.translate('pollution--' + station.nox?.mvalue)}</span>
+        </div>
+        <div class="popup__values">
+          <span class="popup__values-label">${this.languageService.translate('app.parameter.co2')} </span>
+          <span class="popup__values-value">${this.languageService.translate('pollution--' + station.co2?.mvalue)}</span>
+        </div>
+    `;
+  }
+
+  getPopupHTML_proposal(cluster: EmissionCluster) {
+    // const station = cluster.stations[0];
+    return `<div class="popup2" part="popup">
+            <div class="popup2__title bb">${cluster.namePretty}</div>
+
+            <div class="popup2__header bb br">Direzione sud</div>
+            <div class="popup2__header2 bb">Direzione nord</div>
+
+<!-- row -->
+            <div class="popup2__subheader br">
+                ${this._icon('south-slow')} <span>corsia di marcia</span>
+            </div>
+            <div class="popup2__subheader br">
+                ${this._icon('south-fast')} <span>corsia di sorpasso</span>
+            </div>
+
+            <div class="popup2__subheader br">
+                ${this._icon('north-fast')} <span>corsia di sorpasso</span>
+            </div>
+            <div class="popup2__subheader">
+                ${this._icon('north-slow')} <span>corsia di marcia</span>
+            </div>
+<!-- row -->
+
+            <div class="br">${this._value(cluster.southSlowLane)}</div>
+            <div class="br">${this._value(cluster.southFastLane)}</div>
+            <div class="br">${this._value(cluster.northFastLane)}</div>
+            <div>${this._value(cluster.northSlowLane)}</div>
+         </div>
+        </div>
+     `;
+
+  }
+
   _renderFooter() {
     return (<div class="layout__footer" part="footer">
       <div class={'legend ' + (this.legendHideThreshold ? '' : 'legend--threshold')}>
@@ -327,5 +375,18 @@ export class EmissionIndexComponent implements StencilComponent {
 
       </div>
     </div>);
+  }
+
+  _icon(name: string) {
+    switch (name) {
+      case 'south-fast':
+        return `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480-200 240-440l56-56 184 183 184-183 56 56-240 240Zm0-240L240-680l56-56 184 183 184-183 56 56-240 240Z"/></svg>`;
+      case 'north-fast':
+        return `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m296-224-56-56 240-240 240 240-56 56-184-183-184 183Zm0-240-56-56 240-240 240 240-56 56-184-183-184 183Z"/></svg>`;
+      case 'south-slow':
+        return `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480-345 240-585l56-56 184 183 184-183 56 56-240 240Z"/></svg>`;
+      case 'north-slow':
+        return `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m296-345-56-56 240-240 240 240-56 56-184-183-184 183Z"/></svg>`;
+    }
   }
 }

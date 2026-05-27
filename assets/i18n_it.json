@@ -5,11 +5,7 @@
   "app.parameter.nox": "NOx",
   "app.parameter.co2": "CO2",
   "app.measureTime": "Rilevato",
-  "app.air.quality--0": "Sconosciuto",
-  "app.air.quality--1": "Buona",
-  "app.air.quality--2": "Discreta",
-  "app.air.quality--3": "Moderata",
-  "app.air.quality--4": "Scadente",
-  "app.air.quality--5": "Pessima",
-  "app.air.quality--6": "Estremamente pessima"
+  "pollution--low": "Low",
+  "pollution--medium": "Medium",
+  "pollution--high": "High",
 }

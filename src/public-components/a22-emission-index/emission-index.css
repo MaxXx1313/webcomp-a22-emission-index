@@ -290,6 +290,7 @@ noi-map {
 .legend__item-content {
   text-align: center;
 }
+
 :host(.layout--mobile) .legend__item-content {
   display: none;
 }
@@ -297,9 +298,11 @@ noi-map {
 .legend__item-threshold {
   display: none;
 }
+
 .legend.legend--threshold .legend__item-threshold {
   display: initial;
 }
+
 :host(.layout--mobile) .legend.legend--threshold .legend__item-threshold {
   display: none;
 }
@@ -311,6 +314,7 @@ noi-map {
   font-size: 0.75em;
   opacity: 0.8;
 }
+
 :host(.layout--mobile) .legend.legend--threshold .legend__item-threshold-mobile {
   display: initial;
 }
@@ -346,7 +350,63 @@ noi-map {
 .level--medium-contrast {
   color: var(--color-level-medium-contrast);
 }
+
 .level--high-contrast {
   color: var(--color-level-high-contrast);
 }
 
+
+/* TODO: proposal */
+.leaflet-popup-content {
+  min-width: 670px;
+}
+
+.popup2 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.popup2__title {
+  grid-column-start: 1;
+  grid-column-end: span 4;
+
+  padding: 4px;
+  font-size: 1.1em;
+  font-weight: bold;
+  text-align: center;
+}
+
+.popup2__header {
+  grid-column-start: 1;
+  grid-column-end: span 2;
+
+  padding: 4px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.popup2__header2 {
+  grid-column-start: 3;
+  grid-column-end: span 2;
+
+  padding: 4px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.popup2__subheader {
+  padding: 4px;
+  font-size: 0.9em;
+
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+}
+
+.bb {
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.br {
+  border-right: 1px solid var(--color-primary);
+}

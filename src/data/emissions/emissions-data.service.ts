@@ -131,6 +131,28 @@ function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
 
   for (const cl of clusterArr) {
     cl.level = _calculateClusterLevel(cl.stations);
+
+    // TODO: proposal
+    cl.northSlowLane = cl.stations.find(s => {
+      return s.station.sname.includes('marcia')
+        && s.station.sname.includes('nord')
+    });
+
+    cl.northFastLane = cl.stations.find(s => {
+      return s.station.sname.includes('sorpasso')
+        && s.station.sname.includes('nord')
+    });
+    cl.southSlowLane = cl.stations.find(s => {
+      return s.station.sname.includes('marcia')
+        && s.station.sname.includes('sud')
+    });
+
+    cl.southFastLane = cl.stations.find(s => {
+      return s.station.sname.includes('sorpasso')
+        && s.station.sname.includes('sud')
+    });
+
+    cl.namePretty = cl.stations[0].station.sname.replace(/\(corsia.*?\)/, '');
   }
   return clusterArr;
 }
