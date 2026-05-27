@@ -12,6 +12,14 @@ import { LatLngLiteral } from "leaflet";
 
 const ORIGIN = 'webcomp-brennerlec';
 
+interface EmissionFetchResult {
+  clusters: EmissionCluster[];
+  stations: EmissionData[];
+}
+
+/**
+ *
+ */
 export class EmissionsDataService {
 
   getRoutePath() {
@@ -21,7 +29,7 @@ export class EmissionsDataService {
       .then(r => r.json() as Promise<Array<{ lat: number, lng: number }>>);
   }
 
-  getEmission(): Promise<EmissionCluster[]> {
+  getEmission(): Promise<EmissionFetchResult> {
     // return fetch(buildUrl(`https://mobility.api.opendatahub.testingmachine.eu/v2/flat/TrafficSensor/CO2-emissions-impact,NOx-emissions-dimpact/latest`, {
     return fetch(buildUrl(`https://mobility.api.opendatahub.com/v2/flat/TrafficSensor/CO2-emissions-impact,NOx-emissions-impact/latest`, {
       origin: ORIGIN,
@@ -35,7 +43,7 @@ export class EmissionsDataService {
 }
 
 
-function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
+function _reduceData(data: EmissionData_Flat[]): EmissionFetchResult {
 
   const tsRelevant = Date.now() - 28 * 24 * 60 * 60 * 1000;
 
@@ -50,11 +58,22 @@ function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
     }
 
     if (!_stationHash[d.scode]) {
+
+      let kmPoint = -1;
+      try {
+        const meta = JSON.parse(d.smetadata['a22_metadata']);
+        kmPoint = meta.metro * 1;
+      } catch (e) {
+        console.warn('Cannot parse metadata', d);
+      }
+
       _stationHash[d.scode] = {
+        clusterId: '', // filled later
         coordinate: {
           lat: d.scoordinate.y,
           lng: d.scoordinate.x,
         },
+        kmPoint,
         level: '' as any,
         station: {
           scode: d.scode,
@@ -99,7 +118,7 @@ function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
     }
   }
 
-  const stationArr = Object.values(_stationHash);
+  const stationArr = Object.values(_stationHash).sort((a, b) => a.kmPoint - b.kmPoint);
   for (const s of stationArr) {
     s.level = _calculateStationLevel(s);
   }
@@ -118,17 +137,20 @@ function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
         // console.log('  cluster distance2: ', dist);
         clusterFound = true;
         // join cluster
+        s.clusterId = cl.uid;
         cl.stations.push(s);
         break; // < stop looking for another cluster
       }
     }
     if (!clusterFound) {
       // separate cluster
+      const clusterId = 'cluster-' + (uid++);
+      s.clusterId = clusterId;
       clusterArr.push({
         coordinate: s.coordinate,
         level: '' as any, // calculate below
         stations: [s],
-        uid: 'cluster-' + (uid++),
+        uid: clusterId,
       });
     }
   }
@@ -160,7 +182,7 @@ function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
       .replace(/\(corsia.*?\)/, '')
       .replace(/(sud|nord)/i, '');
   }
-  return clusterArr;
+  return {clusters: clusterArr, stations: stationArr};
 }
 
 const _levels_asc: EmissionDataLevel[] = [

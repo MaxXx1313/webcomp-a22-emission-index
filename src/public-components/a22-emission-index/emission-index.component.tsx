@@ -101,8 +101,8 @@ export class EmissionIndexComponent implements StencilComponent {
     // re-subscribe to data source
     if (this.map) {
       await this.airQualityDataService.getEmission()
-        .then(stationsList => {
-          this.stationsList = stationsList;
+        .then(result => {
+          this.stationsList = result.clusters;
           this._recalculateMarkers();
         });
     }
@@ -296,7 +296,6 @@ export class EmissionIndexComponent implements StencilComponent {
 
     return `<div class="popup" part="popup">${stationsHtml.join('')}</div>`;
   }
-
 
 
   getPopupHTML_proposal(cluster: EmissionCluster) {

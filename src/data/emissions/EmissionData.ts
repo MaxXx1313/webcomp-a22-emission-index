@@ -28,11 +28,11 @@ export interface EmissionCluster {
   stations: EmissionData[];
 
   // TODO: proposal
+  namePretty?: string;
   northFastLane?: EmissionData;
   northSlowLane?: EmissionData;
   southFastLane?: EmissionData;
   southSlowLane?: EmissionData;
-  namePretty?: string;
 }
 
 /**
@@ -40,7 +40,9 @@ export interface EmissionCluster {
  */
 export interface EmissionData {
   coordinate: LatLngLiteral;
+  kmPoint: number;
   level: EmissionDataLevel;
+  clusterId: string;
 
   station: {
     scode: string;
