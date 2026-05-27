@@ -267,7 +267,7 @@ export class EmissionIndexComponent implements StencilComponent {
             <noi-map part="map" onMapReady={e => this.mapReady(e)}></noi-map>
           </div>
         </div>
-        {this._renderFooter()}
+        {this._renderLegend()}
       </Host>
     );
   }
@@ -392,8 +392,8 @@ export class EmissionIndexComponent implements StencilComponent {
     `;
   }
 
-  _renderFooter() {
-    return (<div class="layout__footer" part="footer">
+  _renderLegend() {
+    return (<div class="layout__legend" part="footer">
       <div class="legend">
 
         <div class="legend__item level--low">
