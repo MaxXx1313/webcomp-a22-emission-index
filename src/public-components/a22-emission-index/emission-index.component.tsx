@@ -298,18 +298,6 @@ export class EmissionIndexComponent implements StencilComponent {
   }
 
 
-  _value(station: EmissionData) {
-    return `
-        <div class="popup__values">
-          <span class="popup__values-label">${this.languageService.translate('app.parameter.nox')} </span>
-          <span class="popup__values-value">${this.languageService.translate('pollution--' + station.nox?.mvalue)}</span>
-        </div>
-        <div class="popup__values">
-          <span class="popup__values-label">${this.languageService.translate('app.parameter.co2')} </span>
-          <span class="popup__values-value">${this.languageService.translate('pollution--' + station.co2?.mvalue)}</span>
-        </div>
-    `;
-  }
 
   getPopupHTML_proposal(cluster: EmissionCluster) {
     // const station = cluster.stations[0];
@@ -326,7 +314,7 @@ export class EmissionIndexComponent implements StencilComponent {
 
                       <div class="lane__content">
                         <div class="lane__icon">${this._lane_icon('south-slow')}</div>
-                        <div class="lane__value">${this._value(cluster.southSlowLane)}</div>
+                        <div class="lane__value">${this._emission_value(cluster.southSlowLane)}</div>
                       </div>
                   </div>
 
@@ -335,7 +323,7 @@ export class EmissionIndexComponent implements StencilComponent {
 
                       <div class="lane__content">
                         <div class="lane__icon">${this._lane_icon('south-fast')}</div>
-                        <div class="lane__value">${this._value(cluster.southFastLane)}</div>
+                        <div class="lane__value">${this._emission_value(cluster.southFastLane)}</div>
                       </div>
                   </div>
               </div>
@@ -350,7 +338,7 @@ export class EmissionIndexComponent implements StencilComponent {
 
                       <div class="lane__content">
                         <div class="lane__icon">${this._lane_icon('north-fast')}</div>
-                        <div class="lane__value">${this._value(cluster.northFastLane)}</div>
+                        <div class="lane__value">${this._emission_value(cluster.northFastLane)}</div>
                       </div>
                   </div>
 
@@ -359,14 +347,26 @@ export class EmissionIndexComponent implements StencilComponent {
 
                       <div class="lane__content">
                         <div class="lane__icon">${this._lane_icon('north-slow')}</div>
-                        <div class="lane__value">${this._value(cluster.northSlowLane)}</div>
+                        <div class="lane__value">${this._emission_value(cluster.northSlowLane)}</div>
                       </div>
                   </div>
               </div>
             </div>
         </div>
     </div>`;
+  }
 
+  _emission_value(station: EmissionData) {
+    return `
+        <div class="emission">
+          <span class="emission__label">${this.languageService.translate('app.parameter.nox')} </span>
+          <span class="emission__value">${this.languageService.translate('pollution--' + station.nox?.mvalue)}</span>
+        </div>
+        <div class="emission">
+          <span class="emission__label">${this.languageService.translate('app.parameter.co2')} </span>
+          <span class="emission__value">${this.languageService.translate('pollution--' + station.co2?.mvalue)}</span>
+        </div>
+    `;
   }
 
   _renderFooter() {

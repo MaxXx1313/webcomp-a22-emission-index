@@ -357,6 +357,7 @@ noi-map {
 
 
 /* TODO: proposal */
+/* popup2 */
 .leaflet-popup-content {
   /*min-width: 670px;*/
   width: initial !important;
@@ -378,6 +379,7 @@ noi-map {
   grid-template-columns: repeat(2, 1fr);
 }
 
+/* lane-direction */
 .lane-direction {
 
 }
@@ -393,6 +395,7 @@ noi-map {
   grid-template-columns: repeat(2, 1fr);
 }
 
+/* lane */
 .lane {
 }
 
@@ -412,10 +415,26 @@ noi-map {
   white-space: nowrap;
 }
 
+/* helpers */
 .border-bottom {
   border-bottom: 1px solid var(--color-primary);
 }
 
 .border-right {
   border-right: 1px solid var(--color-primary);
+}
+
+
+/* emission value */
+.emission {
+  font-size: 0.75em;
+  padding: 8px;
+}
+
+.emission__label {
+  color: var(--color-tertiary);
+}
+
+.emission__value {
+  color: var(--color-secondary);
 }
