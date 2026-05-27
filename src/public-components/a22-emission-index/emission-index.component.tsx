@@ -360,11 +360,15 @@ export class EmissionIndexComponent implements StencilComponent {
     return `
         <div class="emission">
           <span class="emission__label">${this.languageService.translate('app.parameter.nox')} </span>
-          <span class="emission__value">${this.languageService.translate('pollution--' + station.nox?.mvalue)}</span>
+          <span class="emission__value level--${station.nox?.mvalue}">
+            ${this.languageService.translate('pollution--' + (station.nox?.mvalue || 'unknown'))}
+          </span>
         </div>
         <div class="emission">
           <span class="emission__label">${this.languageService.translate('app.parameter.co2')} </span>
-          <span class="emission__value">${this.languageService.translate('pollution--' + station.co2?.mvalue)}</span>
+          <span class="emission__value level--${station.co2?.mvalue}">
+            ${this.languageService.translate('pollution--' + (station.co2?.mvalue || 'unknown'))}
+          </span>
         </div>
     `;
   }
@@ -404,13 +408,13 @@ export class EmissionIndexComponent implements StencilComponent {
   _lane_icon(name: string) {
     switch (name) {
       case 'south-fast':
-        return `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480-200 240-440l56-56 184 183 184-183 56 56-240 240Zm0-240L240-680l56-56 184 183 184-183 56 56-240 240Z"/></svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" height="1.5em" width="1.5em" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-200 240-440l56-56 184 183 184-183 56 56-240 240Zm0-240L240-680l56-56 184 183 184-183 56 56-240 240Z"/></svg>`;
       case 'north-fast':
-        return `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m296-224-56-56 240-240 240 240-56 56-184-183-184 183Zm0-240-56-56 240-240 240 240-56 56-184-183-184 183Z"/></svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" height="1.5em" width="1.5em" viewBox="0 -960 960 960" fill="currentColor"><path d="m296-224-56-56 240-240 240 240-56 56-184-183-184 183Zm0-240-56-56 240-240 240 240-56 56-184-183-184 183Z"/></svg>`;
       case 'south-slow':
-        return `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480-345 240-585l56-56 184 183 184-183 56 56-240 240Z"/></svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" height="1.5em" width="1.5em" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-345 240-585l56-56 184 183 184-183 56 56-240 240Z"/></svg>`;
       case 'north-slow':
-        return `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m296-345-56-56 240-240 240 240-56 56-184-183-184 183Z"/></svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" height="1.5em" width="1.5em" viewBox="0 -960 960 960" fill="currentColor"><path d="m296-345-56-56 240-240 240 240-56 56-184-183-184 183Z"/></svg>`;
     }
   }
 }

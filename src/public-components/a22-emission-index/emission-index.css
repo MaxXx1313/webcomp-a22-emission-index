@@ -361,6 +361,8 @@ noi-map {
 .leaflet-popup-content {
   /*min-width: 670px;*/
   width: initial !important;
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 .popup2 {
@@ -406,11 +408,12 @@ noi-map {
   text-align: center;
 
   white-space: nowrap;
+  opacity: 0.7;
 }
 
 .lane__content {
   display: grid;
-  grid-template-columns: 24px 1fr;
+  grid-template-columns: 1.5em 1fr;
   align-items: center;
   white-space: nowrap;
 }
@@ -436,5 +439,4 @@ noi-map {
 }
 
 .emission__value {
-  color: var(--color-secondary);
 }
