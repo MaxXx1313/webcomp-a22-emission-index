@@ -7,7 +7,7 @@ import { prepareSearchString } from "../../../../utils/quickSearch";
 import { LanguageDataService } from "../../../../data/language/language-data-service";
 import { getLayoutClass, ViewLayout } from "../../../../utils/breakpoints";
 import { StencilComponent } from "../../../../utils/StencilComponent";
-import { EmissionCluster, EmissionData } from "../../../../data/emissions/EmissionData";
+import { EmissionData } from "../../../../data/emissions/EmissionData";
 
 /**
  * (INTERNAL)
@@ -20,7 +20,7 @@ import { EmissionCluster, EmissionData } from "../../../../data/emissions/Emissi
 export class EmissionDataListComponent implements StencilComponent {
 
   @Prop({mutable: true})
-  stationArr: EmissionCluster[] | null = null;
+  stationArr: EmissionData[] | null = null;
 
   @Prop({mutable: true})
   idSelected: string = null;
@@ -32,10 +32,10 @@ export class EmissionDataListComponent implements StencilComponent {
   searchString: string = null;
 
   @State()
-  stationArrFiltered: EmissionCluster[] = [];
+  stationArrFiltered: EmissionData[] = [];
 
   @Event()
-  itemClick: EventEmitter<EmissionCluster>;
+  itemClick: EventEmitter<EmissionData>;
 
   @Element() el: HTMLElement;
 
@@ -75,7 +75,7 @@ export class EmissionDataListComponent implements StencilComponent {
     const searchToken = prepareSearchString(this.searchString);
     this.stationArrFiltered = [];
     for (const wc of this.stationArr) {
-      const wcToken = prepareSearchString(wc.stations[0].station.sname);
+      const wcToken = prepareSearchString(wc.station.sname);
       if (wcToken.includes(searchToken)) {
         this.stationArrFiltered.push(wc);
       }
@@ -101,9 +101,7 @@ export class EmissionDataListComponent implements StencilComponent {
     </Host>
   }
 
-  _renderItem(cluster: EmissionCluster) {
-
-    const station = cluster.stations[0];
+  _renderItem(station: EmissionData) {
 
     let itemClass = 'item';
     if (this.idSelected === station.station.scode) {
@@ -111,7 +109,7 @@ export class EmissionDataListComponent implements StencilComponent {
     }
     return (<button type="button"
                     class={itemClass}
-                    onClick={() => this.itemClick.emit(cluster)}>
+                    onClick={() => this.itemClick.emit(station)}>
       <div class="item__wrapper">
         <div class={'item__box level--' + station.level}></div>
         <div class="item__inner">

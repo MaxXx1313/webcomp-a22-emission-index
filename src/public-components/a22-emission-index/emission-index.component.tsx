@@ -53,14 +53,17 @@ export class EmissionIndexComponent implements StencilComponent {
   markersLayer: LayerGroup;
   markerMap: { [stationId: string]: Marker } = {};
 
-  selectedStationId: string = null;
+  selectedClusterId: string = null;
   selectedMarker: Marker = null;
 
   @State()
-  stationsList: EmissionCluster[] | null = [];
+  stationsList: EmissionData[] | null = [];
 
   @State()
-  selectedStation: EmissionCluster = null;
+  stationsClusters: EmissionCluster[] | null = [];
+
+  @State()
+  selectedCluster: EmissionCluster = null;
 
   @Element() el: HTMLElement;
 
@@ -102,7 +105,8 @@ export class EmissionIndexComponent implements StencilComponent {
     if (this.map) {
       await this.airQualityDataService.getEmission()
         .then(result => {
-          this.stationsList = result.clusters;
+          this.stationsList = result.stations;
+          this.stationsClusters = result.clusters;
           this._recalculateMarkers();
         });
     }
@@ -135,7 +139,7 @@ export class EmissionIndexComponent implements StencilComponent {
 
     ///
     this.map.addEventListener('popupclose', () => {
-      this._selectStation(null);
+      this._selectStationCluster(null);
     });
 
     //
@@ -143,13 +147,13 @@ export class EmissionIndexComponent implements StencilComponent {
   }
 
   _recalculateMarkers() {
-    for (const station of this.stationsList) {
+    for (const cluster of this.stationsClusters) {
 
-      if (!station.uid) {
-        console.warn('Item skipped: missing camera ID');
+      if (!cluster.uid) {
+        console.warn('Item skipped: missing cluster ID');
         continue;
       }
-      if (this.markerMap[station.uid]) {
+      if (this.markerMap[cluster.uid]) {
         // marker already present on the map.
         // there is no update of marker label
         // also, removing markers is not supported
@@ -158,7 +162,7 @@ export class EmissionIndexComponent implements StencilComponent {
 
       //// create map marker
       const markerIcon = new DivIcon({
-        html: `<div class="noi-marker level--${station.level}" part="marker"
+        html: `<div class="noi-marker level--${cluster.level}" part="marker"
             ><noi-icon name="pointer" part="marker-icon"></noi-icon></div>`,
         className: 'noi-marker-leaflet',
         // className: markerID + " icona-multipla-" + nMarkers + " direzione-" + IDTratta.toLowerCase(),
@@ -167,27 +171,27 @@ export class EmissionIndexComponent implements StencilComponent {
         iconAnchor: [12, 22] // point of the icon which will correspond to marker's location
       });
 
-      const marker = new Marker(station.coordinate, {icon: markerIcon});
-      this.markerMap[station.uid] = marker;
+      const marker = new Marker(cluster.coordinate, {icon: markerIcon});
+      this.markerMap[cluster.uid] = marker;
       marker.addEventListener('click', () => {
-        this._selectStation(station.uid);
+        this._selectStationCluster(cluster.uid);
       });
       this.markersLayer.addLayer(marker);
     }
   }
 
-  _selectStation(stationId?: string) {
+  _selectStationCluster(clusterId?: string) {
     // remove selection
     if (this.selectedMarker) {
       this.selectedMarker.getElement().classList.remove('selected');
     }
 
     // assign new data
-    this.selectedStationId = stationId;
-    this.selectedMarker = this.markerMap[this.selectedStationId];
-    this.selectedStation = this.stationsList.find(wc => wc.uid === this.selectedStationId);
+    this.selectedClusterId = clusterId;
+    this.selectedMarker = this.markerMap[this.selectedClusterId];
+    this.selectedCluster = this.stationsClusters.find(wc => wc.uid === this.selectedClusterId);
 
-    console.log('Station selected:', this.selectedStation);
+    console.log('Station selected:', this.selectedCluster);
 
     // add selection
     if (this.selectedMarker) {
@@ -196,7 +200,7 @@ export class EmissionIndexComponent implements StencilComponent {
       // popup is destroyed by leaflet when it's closed
       new Popup(this.selectedMarker.getLatLng(), {
         offset: [0, -14],
-        content: this.getPopupHTML_proposal(this.selectedStation),
+        content: this.getPopupHTML_proposal(this.selectedCluster),
         closeButton: false, // 'closeButton' is not declared in types
         autoPan: true,
       } as any).openOn(this.map);
@@ -206,11 +210,11 @@ export class EmissionIndexComponent implements StencilComponent {
   }
 
   onBackdropClick() {
-    this._selectStation(null);
+    this._selectStationCluster(null);
   }
 
-  itemClick(event: CustomEvent<EmissionCluster>) {
-    this._selectStation(event.detail.uid);
+  itemClick(event: CustomEvent<EmissionData>) {
+    this._selectStationCluster(event.detail.clusterId);
   }
 
   @Watch('layout')
@@ -244,7 +248,7 @@ export class EmissionIndexComponent implements StencilComponent {
           <noi-emission-data-list class="layout__list"
                                   part="list"
                                   layout={this.layoutResolved}
-                                  idSelected={this.selectedStationId}
+                                  idSelected={this.selectedClusterId}
                                   stationArr={this.stationsList}
                                   onItemClick={e => this.itemClick(e)}></noi-emission-data-list>
           <div class="layout__center">

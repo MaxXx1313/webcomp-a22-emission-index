@@ -6,11 +6,11 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ViewLayout } from "./utils/breakpoints";
-import { EmissionCluster } from "./data/emissions/EmissionData";
+import { EmissionData } from "./data/emissions/EmissionData";
 import { IconName } from "./blocks/icon/icon.component";
 import { Map } from "leaflet";
 export { ViewLayout } from "./utils/breakpoints";
-export { EmissionCluster } from "./data/emissions/EmissionData";
+export { EmissionData } from "./data/emissions/EmissionData";
 export { IconName } from "./blocks/icon/icon.component";
 export { Map } from "leaflet";
 export namespace Components {
@@ -66,7 +66,7 @@ export namespace Components {
     interface NoiEmissionDataList {
         "idSelected": string;
         "layout": ViewLayout;
-        "stationArr": EmissionCluster[] | null;
+        "stationArr": EmissionData[] | null;
     }
     /**
      * (INTERNAL) render an icon.
@@ -166,7 +166,7 @@ declare global {
         new (): HTMLNoiButtonElement;
     };
     interface HTMLNoiEmissionDataListElementEventMap {
-        "itemClick": EmissionCluster;
+        "itemClick": EmissionData;
     }
     /**
      * (INTERNAL)
@@ -304,8 +304,8 @@ declare namespace LocalJSX {
     interface NoiEmissionDataList {
         "idSelected"?: string;
         "layout"?: ViewLayout;
-        "onItemClick"?: (event: NoiEmissionDataListCustomEvent<EmissionCluster>) => void;
-        "stationArr"?: EmissionCluster[] | null;
+        "onItemClick"?: (event: NoiEmissionDataListCustomEvent<EmissionData>) => void;
+        "stationArr"?: EmissionData[] | null;
     }
     /**
      * (INTERNAL) render an icon.
