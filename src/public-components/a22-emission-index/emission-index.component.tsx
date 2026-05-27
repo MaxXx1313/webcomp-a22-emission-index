@@ -313,35 +313,59 @@ export class EmissionIndexComponent implements StencilComponent {
 
   getPopupHTML_proposal(cluster: EmissionCluster) {
     // const station = cluster.stations[0];
-    return `<div class="popup2" part="popup">
-            <div class="popup2__title bb">${cluster.namePretty}</div>
+    return `
+    <div class="popup2" part="popup">
+        <div class="popup2__title border-bottom">${cluster.namePretty}</div>
+        <div class="popup2__content">
 
-            <div class="popup2__header bb br">Direzione sud</div>
-            <div class="popup2__header2 bb">Direzione nord</div>
+            <div class="lane-direction">
+              <div class="lane-direction__label border-bottom border-right">Direzione sud</div>
+              <div class="lane-direction__value">
+                  <div class="lane border-right">
+                      <div class="lane__label">corsia di marcia</div>
 
-<!-- row -->
-            <div class="popup2__subheader br">
-                ${this._lane_icon('south-slow')} <span>corsia di marcia</span>
-            </div>
-            <div class="popup2__subheader br">
-                ${this._lane_icon('south-fast')} <span>corsia di sorpasso</span>
+                      <div class="lane__content">
+                        <div class="lane__icon">${this._lane_icon('south-slow')}</div>
+                        <div class="lane__value">${this._value(cluster.southSlowLane)}</div>
+                      </div>
+                  </div>
+
+                  <div class="lane border-right">
+                      <div class="lane__label">corsia di sorpasso</div>
+
+                      <div class="lane__content">
+                        <div class="lane__icon">${this._lane_icon('south-fast')}</div>
+                        <div class="lane__value">${this._value(cluster.southFastLane)}</div>
+                      </div>
+                  </div>
+              </div>
             </div>
 
-            <div class="popup2__subheader br">
-                ${this._lane_icon('north-fast')} <span>corsia di sorpasso</span>
-            </div>
-            <div class="popup2__subheader">
-                ${this._lane_icon('north-slow')} <span>corsia di marcia</span>
-            </div>
-<!-- row -->
 
-            <div class="br">${this._value(cluster.southSlowLane)}</div>
-            <div class="br">${this._value(cluster.southFastLane)}</div>
-            <div class="br">${this._value(cluster.northFastLane)}</div>
-            <div>${this._value(cluster.northSlowLane)}</div>
-         </div>
+            <div class="lane-direction">
+              <div class="lane-direction__label border-bottom">Direzione nord</div>
+              <div class="lane-direction__value">
+                  <div class="lane border-right">
+                      <div class="lane__label">corsia di sorpasso</div>
+
+                      <div class="lane__content">
+                        <div class="lane__icon">${this._lane_icon('north-fast')}</div>
+                        <div class="lane__value">${this._value(cluster.northFastLane)}</div>
+                      </div>
+                  </div>
+
+                  <div class="lane">
+                      <div class="lane__label">corsia di marcia</div>
+
+                      <div class="lane__content">
+                        <div class="lane__icon">${this._lane_icon('north-slow')}</div>
+                        <div class="lane__value">${this._value(cluster.northSlowLane)}</div>
+                      </div>
+                  </div>
+              </div>
+            </div>
         </div>
-     `;
+    </div>`;
 
   }
 
