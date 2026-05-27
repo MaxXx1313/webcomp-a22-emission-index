@@ -37,15 +37,14 @@ export class EmissionsDataService {
 
 function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
 
-  const tsNow = Date.now();
+  const tsRelevant = Date.now() - 28 * 24 * 60 * 60 * 1000;
 
   // group stations
   const _stationHash: { [id: string]: EmissionData } = {};
   for (const d of data) {
 
-    const mDate = new Date(d.mvalidtime);
-    const tsRelevant = mDate.getTime() + 2 * d.mperiod * 60 * 1000 / 10 * 24 * 7;
-    if (tsNow > tsRelevant) {
+    const tsDate = new Date(d.mvalidtime).getTime();
+    if (tsDate < tsRelevant) {
       // skip old data
       continue;
     }
@@ -103,7 +102,7 @@ function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
 
 
   // clusterize data
-  const CLUSTER_DIST_SQR = 0.0001 * 0.0001;
+  const CLUSTER_DIST_SQR = 0.001 * 0.001;
 
   let uid = 0;
   const clusterArr: EmissionCluster[] = [];
