@@ -251,11 +251,6 @@ export class EmissionIndexComponent implements StencilComponent {
                                   onItemClick={e => this.itemClick(e)}></noi-emission-data-list>
           <div class="layout__center">
             <noi-map part="map" onMapReady={e => this.mapReady(e)}></noi-map>
-            {/*
-          <noi-backdrop hidden={ !this.selectedStation} onBackdropClick={() => this.onBackdropClick()}>
-            {this.selectedStation ? this._renderPopup() : null}
-          </noi-backdrop>
-          */}
           </div>
         </div>
         {this._renderFooter()}
@@ -385,29 +380,23 @@ export class EmissionIndexComponent implements StencilComponent {
 
   _renderFooter() {
     return (<div class="layout__footer" part="footer">
-      <div class={'legend ' + (this.legendHideThreshold ? '' : 'legend--threshold')}>
+      <div class="legend">
 
         <div class="legend__item level--low">
-          {/*<div class="legend__item-threshold-mobile level--low-contrast">0 - 40</div>*/}
           <div class="legend__item-content level--low-contrast">
             {this.languageService.translate('pollution--low')}
-            {/*<span class="legend__item-threshold"> (0 - 40 µg/m³)</span>*/}
           </div>
         </div>
 
         <div class="legend__item level--medium">
-          {/*<div class="legend__item-threshold-mobile level--medium-contrast">40-90</div>*/}
           <div class="legend__item-content level--medium-contrast">
             {this.languageService.translate('pollution--medium')}
-            {/*<span class="legend__item-threshold"> (40-90 µg/m³)</span>*/}
           </div>
         </div>
 
         <div class="legend__item level--high">
-          {/*<div class="legend__item-threshold-mobile level--high-contrast">40-90</div>*/}
           <div class="legend__item-content level--high-contrast">
             {this.languageService.translate('pollution--high')}
-            {/*<span class="legend__item-threshold"> (40-90 µg/m³)</span>*/}
           </div>
         </div>
 

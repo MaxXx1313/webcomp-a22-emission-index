@@ -38,16 +38,6 @@ export namespace Components {
     /**
      * (INTERNAL) Backdrop component.
      */
-    interface NoiBackdrop {
-        /**
-          * Removing backdrop from DOM sometime can cause blink during layout recalculation. 'hidden' can be used to hide the backdrop without removing from DOM
-          * @default false
-         */
-        "hidden": boolean;
-    }
-    /**
-     * (INTERNAL) Backdrop component.
-     */
     interface NoiButton {
         /**
           * button 'disabled' property
@@ -94,10 +84,6 @@ export namespace Components {
     interface NoiMap {
     }
 }
-export interface NoiBackdropCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLNoiBackdropElement;
-}
 export interface NoiButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLNoiButtonElement;
@@ -123,26 +109,6 @@ declare global {
     var HTMLNoiA22EmissionIndexElement: {
         prototype: HTMLNoiA22EmissionIndexElement;
         new (): HTMLNoiA22EmissionIndexElement;
-    };
-    interface HTMLNoiBackdropElementEventMap {
-        "backdropClick": void;
-    }
-    /**
-     * (INTERNAL) Backdrop component.
-     */
-    interface HTMLNoiBackdropElement extends Components.NoiBackdrop, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLNoiBackdropElementEventMap>(type: K, listener: (this: HTMLNoiBackdropElement, ev: NoiBackdropCustomEvent<HTMLNoiBackdropElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLNoiBackdropElementEventMap>(type: K, listener: (this: HTMLNoiBackdropElement, ev: NoiBackdropCustomEvent<HTMLNoiBackdropElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
-    }
-    var HTMLNoiBackdropElement: {
-        prototype: HTMLNoiBackdropElement;
-        new (): HTMLNoiBackdropElement;
     };
     interface HTMLNoiButtonElementEventMap {
         "btnClick": MouseEvent;
@@ -238,7 +204,6 @@ declare global {
     };
     interface HTMLElementTagNameMap {
         "noi-a22-emission-index": HTMLNoiA22EmissionIndexElement;
-        "noi-backdrop": HTMLNoiBackdropElement;
         "noi-button": HTMLNoiButtonElement;
         "noi-emission-data-list": HTMLNoiEmissionDataListElement;
         "noi-icon": HTMLNoiIconElement;
@@ -263,20 +228,6 @@ declare namespace LocalJSX {
           * Hides legend threshold values
          */
         "legendHideThreshold"?: boolean;
-    }
-    /**
-     * (INTERNAL) Backdrop component.
-     */
-    interface NoiBackdrop {
-        /**
-          * Removing backdrop from DOM sometime can cause blink during layout recalculation. 'hidden' can be used to hide the backdrop without removing from DOM
-          * @default false
-         */
-        "hidden"?: boolean;
-        /**
-          * Emitted when user clicks on the backdrop
-         */
-        "onBackdropClick"?: (event: NoiBackdropCustomEvent<void>) => void;
     }
     /**
      * (INTERNAL) Backdrop component.
@@ -341,7 +292,6 @@ declare namespace LocalJSX {
     }
     interface IntrinsicElements {
         "noi-a22-emission-index": NoiA22EmissionIndex;
-        "noi-backdrop": NoiBackdrop;
         "noi-button": NoiButton;
         "noi-emission-data-list": NoiEmissionDataList;
         "noi-icon": NoiIcon;
@@ -357,10 +307,6 @@ declare module "@stencil/core" {
              * Road air quality component
              */
             "noi-a22-emission-index": LocalJSX.NoiA22EmissionIndex & JSXBase.HTMLAttributes<HTMLNoiA22EmissionIndexElement>;
-            /**
-             * (INTERNAL) Backdrop component.
-             */
-            "noi-backdrop": LocalJSX.NoiBackdrop & JSXBase.HTMLAttributes<HTMLNoiBackdropElement>;
             /**
              * (INTERNAL) Backdrop component.
              */

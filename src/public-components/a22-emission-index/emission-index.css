@@ -102,24 +102,27 @@
   background: var(--color-background);
 }
 
-:host(.layout--mobile) .layout__content {
-  flex-direction: column-reverse;
-}
-
 .layout__content {
   flex: 1;
 
   display: flex;
   align-items: stretch;
   overflow: hidden;
+  position: relative;
 }
 
 .layout__list {
   flex: 0 0 350px;
+  z-index: 1;
+  background: var(--color-background);
 }
 
 :host(.layout--mobile) .layout__list {
-  flex: 0 0 auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
 }
 
 .layout__center {
@@ -270,7 +273,7 @@ noi-map {
 .legend {
   padding: 8px 12px;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   background: var(--color-footer);
   color: var(--color-text);
