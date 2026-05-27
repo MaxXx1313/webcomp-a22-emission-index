@@ -152,7 +152,9 @@ function _reduceData(data: EmissionData_Flat[]): EmissionCluster[] {
         && s.station.sname.includes('sud')
     });
 
-    cl.namePretty = cl.stations[0].station.sname.replace(/\(corsia.*?\)/, '');
+    cl.namePretty = cl.stations[0].station.sname
+      .replace(/\(corsia.*?\)/, '')
+      .replace(/(sud|nord)/i, '');
   }
   return clusterArr;
 }

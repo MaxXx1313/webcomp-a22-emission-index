@@ -321,17 +321,17 @@ export class EmissionIndexComponent implements StencilComponent {
 
 <!-- row -->
             <div class="popup2__subheader br">
-                ${this._icon('south-slow')} <span>corsia di marcia</span>
+                ${this._lane_icon('south-slow')} <span>corsia di marcia</span>
             </div>
             <div class="popup2__subheader br">
-                ${this._icon('south-fast')} <span>corsia di sorpasso</span>
+                ${this._lane_icon('south-fast')} <span>corsia di sorpasso</span>
             </div>
 
             <div class="popup2__subheader br">
-                ${this._icon('north-fast')} <span>corsia di sorpasso</span>
+                ${this._lane_icon('north-fast')} <span>corsia di sorpasso</span>
             </div>
             <div class="popup2__subheader">
-                ${this._icon('north-slow')} <span>corsia di marcia</span>
+                ${this._lane_icon('north-slow')} <span>corsia di marcia</span>
             </div>
 <!-- row -->
 
@@ -350,26 +350,26 @@ export class EmissionIndexComponent implements StencilComponent {
       <div class={'legend ' + (this.legendHideThreshold ? '' : 'legend--threshold')}>
 
         <div class="legend__item level--low">
-          <div class="legend__item-threshold-mobile level--low-contrast">0 - 40</div>
+          {/*<div class="legend__item-threshold-mobile level--low-contrast">0 - 40</div>*/}
           <div class="legend__item-content level--low-contrast">
-            {this.languageService.translate('app.air.quality--1')}
-            <span class="legend__item-threshold"> (0 - 40 µg/m³)</span>
+            {this.languageService.translate('pollution--low')}
+            {/*<span class="legend__item-threshold"> (0 - 40 µg/m³)</span>*/}
           </div>
         </div>
 
         <div class="legend__item level--medium">
-          <div class="legend__item-threshold-mobile level--medium-contrast">40-90</div>
+          {/*<div class="legend__item-threshold-mobile level--medium-contrast">40-90</div>*/}
           <div class="legend__item-content level--medium-contrast">
-            {this.languageService.translate('app.air.quality--2')}
-            <span class="legend__item-threshold"> (40-90 µg/m³)</span>
+            {this.languageService.translate('pollution--medium')}
+            {/*<span class="legend__item-threshold"> (40-90 µg/m³)</span>*/}
           </div>
         </div>
 
         <div class="legend__item level--high">
-          <div class="legend__item-threshold-mobile level--high-contrast">40-90</div>
+          {/*<div class="legend__item-threshold-mobile level--high-contrast">40-90</div>*/}
           <div class="legend__item-content level--high-contrast">
-            {this.languageService.translate('app.air.quality--2')}
-            <span class="legend__item-threshold"> (40-90 µg/m³)</span>
+            {this.languageService.translate('pollution--high')}
+            {/*<span class="legend__item-threshold"> (40-90 µg/m³)</span>*/}
           </div>
         </div>
 
@@ -377,7 +377,7 @@ export class EmissionIndexComponent implements StencilComponent {
     </div>);
   }
 
-  _icon(name: string) {
+  _lane_icon(name: string) {
     switch (name) {
       case 'south-fast':
         return `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480-200 240-440l56-56 184 183 184-183 56 56-240 240Zm0-240L240-680l56-56 184 183 184-183 56 56-240 240Z"/></svg>`;
