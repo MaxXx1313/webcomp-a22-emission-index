@@ -117,10 +117,12 @@
   background: var(--color-background);
   transition: transform ease-out 180ms;
   transform: translateX(0%);
+
+  box-shadow: 0 3px 14px var(--color-text);
 }
 
 .layout__list--hidden {
-  transform: translateX(-100%);
+  transform: translateX(-105%); /* 5% to hide shadow =) */
 }
 
 :host(.layout--mobile) .layout__list {
@@ -374,6 +376,10 @@ noi-map {
   color: var(--color-text);
 }
 
+.leaflet-popup-content-wrapper {
+  box-shadow: 0 3px 14px var(--color-text);
+}
+
 .popup2 {
 }
 
@@ -449,7 +455,7 @@ noi-map {
 }
 
 
-:host(.layout--mobile) .border-right--dt{
+:host(.layout--mobile) .border-right--dt {
   border-right: none;
 }
 
