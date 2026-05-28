@@ -150,16 +150,18 @@ export class EmissionIndexComponent implements StencilComponent {
   }
 
   _recalculateMarkers() {
+    this.markersLayer.clearLayers();
+    this.markerMap = {};
+
+    //
+    this.selectedClusterId = null;
+    this.selectedCluster = null;
+    this.selectedMarker = null;
+
     for (const cluster of this.stationsClusters) {
 
       if (!cluster.uid) {
         console.warn('Item skipped: missing cluster ID');
-        continue;
-      }
-      if (this.markerMap[cluster.uid]) {
-        // marker already present on the map.
-        // there is no update of marker label
-        // also, removing markers is not supported
         continue;
       }
 
