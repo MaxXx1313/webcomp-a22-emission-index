@@ -332,12 +332,12 @@ export class EmissionIndexComponent implements StencilComponent {
   getPopupHTML_proposal(cluster: EmissionCluster) {
     // const station = cluster.stations[0];
     return `
-    <div class="popup2" part="popup">
+    <div class="popup2 ${getLayoutClass(this.layoutResolved)}" part="popup">
         <div class="popup2__title">${cluster.namePretty}</div>
         <div class="popup2__content">
 
             <div class="lane-direction">
-              <div class="lane-direction__label border-bottom border-top border-right--dt">Direzione sud</div>
+              <div class="lane-direction__label border-bottom border-top border-right--desktop">Direzione sud</div>
               <div class="lane-direction__value">
                   <div class="lane border-right">
                       <div class="lane__label">${this._lane_icon('south-slow')} corsia di marcia</div>
@@ -347,7 +347,7 @@ export class EmissionIndexComponent implements StencilComponent {
                       </div>
                   </div>
 
-                  <div class="lane border-right--dt">
+                  <div class="lane border-right--d">
                       <div class="lane__label">${this._lane_icon('south-fast')} corsia di sorpasso</div>
 
                       <div class="lane__content">
