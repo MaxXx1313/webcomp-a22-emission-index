@@ -390,6 +390,11 @@ noi-map {
   grid-template-columns: repeat(2, 1fr);
 }
 
+
+:host(.layout--mobile) .popup2__content {
+  grid-template-columns: repeat(1, 1fr);
+}
+
 /* lane-direction */
 .lane-direction {
 
@@ -432,6 +437,10 @@ noi-map {
 /* helpers */
 .border-bottom {
   border-bottom: 1px solid var(--color-primary);
+}
+
+.border-top {
+  border-top: 1px solid var(--color-primary);
 }
 
 .border-right {

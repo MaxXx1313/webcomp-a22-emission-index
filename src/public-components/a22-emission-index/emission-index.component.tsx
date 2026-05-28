@@ -327,11 +327,11 @@ export class EmissionIndexComponent implements StencilComponent {
     // const station = cluster.stations[0];
     return `
     <div class="popup2" part="popup">
-        <div class="popup2__title border-bottom">${cluster.namePretty}</div>
+        <div class="popup2__title">${cluster.namePretty}</div>
         <div class="popup2__content">
 
             <div class="lane-direction">
-              <div class="lane-direction__label border-bottom border-right">Direzione sud</div>
+              <div class="lane-direction__label border-bottom border-top border-right">Direzione sud</div>
               <div class="lane-direction__value">
                   <div class="lane border-right">
                       <div class="lane__label">corsia di marcia</div>
@@ -355,7 +355,7 @@ export class EmissionIndexComponent implements StencilComponent {
 
 
             <div class="lane-direction">
-              <div class="lane-direction__label border-bottom">Direzione nord</div>
+              <div class="lane-direction__label border-bottom border-top">Direzione nord</div>
               <div class="lane-direction__value">
                   <div class="lane border-right">
                       <div class="lane__label">corsia di sorpasso</div>
@@ -380,27 +380,27 @@ export class EmissionIndexComponent implements StencilComponent {
     </div>`;
   }
 
-  _emission_value(station: EmissionData) {
+  _emission_value(station?: EmissionData) {
     return `
         <div class="emission">
           <span class="emission__label">${this.languageService.translate('app.parameter.nox')} </span>
-          <span class="emission__value level--${station.nox?.mvalue}">
-            ${this.languageService.translate('pollution--' + (station.nox?.mvalue || 'unknown'))}
+          <span class="emission__value level--${station?.nox?.mvalue || 'unknown'}">
+            ${this.languageService.translate('pollution--' + (station?.nox?.mvalue || 'unknown'))}
           </span>
         </div>
         <div class="emission-date">
-            ${station.nox.formattedDate}
+            ${station?.nox?.formattedDate || ''}
         </div>
         <div class="emission-spacer"></div>
 
         <div class="emission">
           <span class="emission__label">${this.languageService.translate('app.parameter.co2')} </span>
-          <span class="emission__value level--${station.co2?.mvalue}">
-            ${this.languageService.translate('pollution--' + (station.co2?.mvalue || 'unknown'))}
+          <span class="emission__value level--${station?.co2?.mvalue || 'unknown'}">
+            ${this.languageService.translate('pollution--' + (station?.co2?.mvalue || 'unknown'))}
           </span>
         </div>
         <div class="emission-date">
-            ${station.co2.formattedDate}
+            ${station?.co2?.formattedDate || ''}
         </div>
         <div class="emission-spacer"></div>
     `;

@@ -186,6 +186,7 @@ function _reduceData(data: EmissionData_Flat[]): EmissionFetchResult {
 }
 
 const _levels_asc: EmissionDataLevel[] = [
+  'unknown',
   'low',
   'medium',
   'high',
@@ -204,10 +205,10 @@ function _distSqr(a: LatLngLiteral, b: LatLngLiteral): number {
 function _calculateClusterLevel(stations: EmissionData[]): EmissionData['level'] {
   const levels: EmissionDataLevel[] = [];
   for (const s of stations) {
-    if (s.nox.mvalue) {
+    if (s.nox?.mvalue) {
       levels.push(s.nox.mvalue);
     }
-    if (s.co2.mvalue) {
+    if (s.co2?.mvalue) {
       levels.push(s.co2.mvalue);
     }
   }

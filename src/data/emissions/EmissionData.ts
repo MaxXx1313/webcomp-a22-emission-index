@@ -6,7 +6,7 @@
 import { Coordinate, Datatype, Measurement, Station } from "../types-v1-common";
 import { LatLngLiteral } from "leaflet";
 
-export type EmissionDataLevel = 'low' | 'medium' | 'high';
+export type EmissionDataLevel = 'unknown' | 'low' | 'medium' | 'high';
 export type EmissionDataType = 'CO2-emissions-impact' | 'NOx-emissions-impact';
 
 export type EmissionData_Flat =

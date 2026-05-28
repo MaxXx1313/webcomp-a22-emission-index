@@ -113,14 +113,14 @@ export class EmissionDataListComponent implements StencilComponent {
           <div class="item__title">{station.station.sname}</div>
           <div class="emission">
             <span class="emission__label">{this.languageService.translate('app.parameter.nox')} </span>
-            <span class={'emission__value level--' + station.level}>{this.languageService.translate('pollution--' + station.nox?.mvalue)} </span>
-            <span class="emission__date">{station.nox?.formattedDate}</span>
+            <span class={'emission__value level--' + (station.nox?.mvalue || 'unknown')}>{this.languageService.translate('pollution--' + (station.nox?.mvalue || 'unknown'))} </span>
+            <span class="emission__date">{station.nox?.formattedDate || ''}</span>
           </div>
 
           <div class="emission">
             <span class="emission__label">{this.languageService.translate('app.parameter.co2')} </span>
-            <span class={'emission__value level--' + station.level}>{this.languageService.translate('pollution--' + station.co2?.mvalue)} </span>
-            <span class="emission__date">{station.co2?.formattedDate}</span>
+            <span class={'emission__value level--' + (station.co2?.mvalue || 'unknown')}>{this.languageService.translate('pollution--' + (station.co2?.mvalue || 'unknown'))} </span>
+            <span class="emission__date">{station.co2?.formattedDate || ''}</span>
           </div>
     </div>
   </button>)

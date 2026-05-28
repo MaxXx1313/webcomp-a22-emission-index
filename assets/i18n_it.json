@@ -5,7 +5,8 @@
   "app.parameter.nox": "NOx",
   "app.parameter.co2": "CO2",
   "app.measureTime": "Rilevato",
+  "pollution--unknown": "n/a",
   "pollution--low": "Low",
   "pollution--medium": "Medium",
-  "pollution--high": "High",
+  "pollution--high": "High"
 }
