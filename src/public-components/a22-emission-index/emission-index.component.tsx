@@ -55,6 +55,7 @@ export class EmissionIndexComponent implements StencilComponent {
 
   selectedClusterId: string = null;
   selectedMarker: Marker = null;
+  selectedMarkerPopup: Popup = null;
 
   @State()
   stationsList: EmissionData[] | null = [];
@@ -154,6 +155,9 @@ export class EmissionIndexComponent implements StencilComponent {
     this.markerMap = {};
 
     //
+    this.selectedMarkerPopup?.closePopup();
+    this.selectedMarkerPopup?.close();
+    this.selectedMarkerPopup = null;
     this.selectedClusterId = null;
     this.selectedCluster = null;
     this.selectedMarker = null;
@@ -188,7 +192,7 @@ export class EmissionIndexComponent implements StencilComponent {
   _selectStationCluster(clusterId?: string) {
     // remove selection
     if (this.selectedMarker) {
-      this.selectedMarker.getElement().classList.remove('selected');
+      this.selectedMarker.getElement()?.classList.remove('selected');
     }
 
     // assign new data
@@ -203,7 +207,7 @@ export class EmissionIndexComponent implements StencilComponent {
       this.selectedMarker.getElement().classList.add('selected');
 
       // popup is destroyed by leaflet when it's closed
-      new Popup(this.selectedMarker.getLatLng(), {
+      this.selectedMarkerPopup = new Popup(this.selectedMarker.getLatLng(), {
         offset: [0, -14],
         content: this.getPopupHTML_proposal(this.selectedCluster),
         closeButton: false, // 'closeButton' is not declared in types
