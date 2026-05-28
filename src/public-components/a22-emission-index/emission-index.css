@@ -115,6 +115,12 @@
   flex: 0 0 350px;
   z-index: 1;
   background: var(--color-background);
+  transition: transform ease-out 180ms;
+  transform: translateX(0%);
+}
+
+.layout__list--hidden {
+  transform: translateX(-100%);
 }
 
 :host(.layout--mobile) .layout__list {
@@ -481,5 +487,9 @@ noi-map {
   color: var(--color-primary, inherit);
   background: var(--color-background);
 
-  border: 2px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-primary);
+}
+
+.menu-button--list {
+  font-size: 1em;
 }

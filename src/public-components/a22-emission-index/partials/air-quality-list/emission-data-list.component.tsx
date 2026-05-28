@@ -84,6 +84,7 @@ export class EmissionDataListComponent implements StencilComponent {
         <div class="title ellipsis">
           <noi-icon class="title__icon" name="stations"></noi-icon>
           <span class="title__text">{this.languageService.translate('app.list.title')}</span>
+          <slot name="title"></slot>
         </div>
         <noi-input class="title__search"
                    placeholder={this.languageService.translate('app.list.search.placeholder')}

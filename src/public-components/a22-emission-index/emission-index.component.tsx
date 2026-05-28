@@ -217,7 +217,10 @@ export class EmissionIndexComponent implements StencilComponent {
   }
 
   itemClick(event: CustomEvent<EmissionData>) {
-    this._selectStationCluster(event.detail.clusterId);
+    this.isMenuOpened = false; // close menu if opened
+    setTimeout(()=>{
+      this._selectStationCluster(event.detail.clusterId);
+    });
   }
 
   @Watch('layout')
@@ -243,26 +246,37 @@ export class EmissionIndexComponent implements StencilComponent {
     }
   }
 
-  _toggleMenu(){
+  _toggleMenu() {
     this.isMenuOpened = !this.isMenuOpened;
   }
 
 
   render() {
+    const isPanelHiddenForMobile = !this.isMenuOpened && this.layoutResolved === 'mobile';
     return (
       <Host class={getLayoutClass(this.layoutResolved)}>
         <div class="layout__content">
-          <noi-emission-data-list class="layout__list"
+          <noi-emission-data-list class={'layout__list ' + (isPanelHiddenForMobile ? 'layout__list--hidden' : '')}
                                   part="list"
                                   stationArr={this.stationsList}
-                                  onItemClick={e => this.itemClick(e)}></noi-emission-data-list>
+                                  onItemClick={e => this.itemClick(e)}>
+            {this.layoutResolved === 'mobile'
+              ? <noi-button class="menu-button menu-button--list" slot="title" onClick={() => this._toggleMenu()}>
+                  <noi-icon name="close"></noi-icon>
+                </noi-button>
+              :''
+            }
+          </noi-emission-data-list>
           <div class="layout__center">
 
-            <div class="menu-button-wrapper">
-              <noi-button class="menu-button" onClick={() => this._toggleMenu()}>
-                <noi-icon name="menu"></noi-icon>
-              </noi-button>
-            </div>
+            {isPanelHiddenForMobile
+              ? <div class="menu-button-wrapper">
+                <noi-button class="menu-button" onClick={() => this._toggleMenu()}>
+                    <noi-icon name="menu"></noi-icon>
+                  </noi-button>
+                </div>
+              :''
+            }
 
             <noi-map part="map" onMapReady={e => this.mapReady(e)}></noi-map>
           </div>
