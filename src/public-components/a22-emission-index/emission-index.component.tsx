@@ -340,19 +340,17 @@ export class EmissionIndexComponent implements StencilComponent {
               <div class="lane-direction__label border-bottom border-top border-right--dt">Direzione sud</div>
               <div class="lane-direction__value">
                   <div class="lane border-right">
-                      <div class="lane__label">corsia di marcia</div>
+                      <div class="lane__label">${this._lane_icon('south-slow')} corsia di marcia</div>
 
                       <div class="lane__content">
-                        <div class="lane__icon">${this._lane_icon('south-slow')}</div>
                         <div class="lane__value">${this._emission_value(cluster.southSlowLane)}</div>
                       </div>
                   </div>
 
                   <div class="lane border-right--dt">
-                      <div class="lane__label">corsia di sorpasso</div>
+                      <div class="lane__label">${this._lane_icon('south-fast')} corsia di sorpasso</div>
 
                       <div class="lane__content">
-                        <div class="lane__icon">${this._lane_icon('south-fast')}</div>
                         <div class="lane__value">${this._emission_value(cluster.southFastLane)}</div>
                       </div>
                   </div>
@@ -364,19 +362,17 @@ export class EmissionIndexComponent implements StencilComponent {
               <div class="lane-direction__label border-bottom border-top">Direzione nord</div>
               <div class="lane-direction__value">
                   <div class="lane border-right">
-                      <div class="lane__label">corsia di sorpasso</div>
+                      <div class="lane__label">${this._lane_icon('north-fast')} corsia di sorpasso</div>
 
                       <div class="lane__content">
-                        <div class="lane__icon">${this._lane_icon('north-fast')}</div>
                         <div class="lane__value">${this._emission_value(cluster.northFastLane)}</div>
                       </div>
                   </div>
 
                   <div class="lane">
-                      <div class="lane__label">corsia di marcia</div>
+                      <div class="lane__label">${this._lane_icon('north-slow')} corsia di marcia</div>
 
                       <div class="lane__content">
-                        <div class="lane__icon">${this._lane_icon('north-slow')}</div>
                         <div class="lane__value">${this._emission_value(cluster.northSlowLane)}</div>
                       </div>
                   </div>
