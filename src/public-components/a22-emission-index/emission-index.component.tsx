@@ -331,7 +331,7 @@ export class EmissionIndexComponent implements StencilComponent {
         <div class="popup2__content">
 
             <div class="lane-direction">
-              <div class="lane-direction__label border-bottom border-top border-right">Direzione sud</div>
+              <div class="lane-direction__label border-bottom border-top border-right--dt">Direzione sud</div>
               <div class="lane-direction__value">
                   <div class="lane border-right">
                       <div class="lane__label">corsia di marcia</div>
@@ -342,7 +342,7 @@ export class EmissionIndexComponent implements StencilComponent {
                       </div>
                   </div>
 
-                  <div class="lane border-right">
+                  <div class="lane border-right--dt">
                       <div class="lane__label">corsia di sorpasso</div>
 
                       <div class="lane__content">

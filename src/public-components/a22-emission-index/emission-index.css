@@ -443,10 +443,15 @@ noi-map {
   border-top: 1px solid var(--color-primary);
 }
 
-.border-right {
+.border-right,
+.border-right--dt {
   border-right: 1px solid var(--color-primary);
 }
 
+
+:host(.layout--mobile) .border-right--dt{
+  border-right: none;
+}
 
 /* emission value */
 .emission {
