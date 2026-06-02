@@ -9,12 +9,12 @@ import { h } from '@stencil/core';
 import { newSpecPage } from "@stencil/core/testing";
 import { EmissionDataListComponent } from "./emission-data-list.component";
 
-describe('noi-air-quality-list', () => {
+describe('noi-emission-data-list', () => {
   it('should render component', async () => {
 
     const page = await newSpecPage({
       components: [EmissionDataListComponent],
-      template: () => (<noi-air-quality-list layout="desktop"></noi-air-quality-list>),
+      template: () => (<noi-emission-data-list layout="desktop"></noi-emission-data-list>),
     });
 
     expect(page.root.classList.contains('layout')).toBe(true);
@@ -23,7 +23,7 @@ describe('noi-air-quality-list', () => {
   it('should render layout class: desktop', async () => {
     const page = await newSpecPage({
       components: [EmissionDataListComponent],
-      template: () => (<noi-air-quality-list layout="desktop"></noi-air-quality-list>),
+      template: () => (<noi-emission-data-list layout="desktop"></noi-emission-data-list>),
     });
 
     expect(page.root.classList.contains('layout--desktop')).toBe(true);
@@ -33,7 +33,7 @@ describe('noi-air-quality-list', () => {
 
     const page = await newSpecPage({
       components: [EmissionDataListComponent],
-      template: () => (<noi-air-quality-list layout="tablet"></noi-air-quality-list>),
+      template: () => (<noi-emission-data-list layout="tablet"></noi-emission-data-list>),
     });
 
     expect(page.root.classList.contains('layout--tablet')).toBe(true);
@@ -42,7 +42,7 @@ describe('noi-air-quality-list', () => {
   it('should render layout class: mobile', async () => {
     const page = await newSpecPage({
       components: [EmissionDataListComponent],
-      template: () => (<noi-air-quality-list layout="mobile"></noi-air-quality-list>),
+      template: () => (<noi-emission-data-list layout="mobile"></noi-emission-data-list>),
     });
 
     expect(page.root.classList.contains('layout--mobile')).toBe(true);

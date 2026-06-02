@@ -13,4 +13,4 @@
 
 // NOTE! mocks should come before imports
 jest.mock("./data/language/language-data-service.ts");
-jest.mock("./data/air-quality/air-quality-data-service");
+jest.mock("./data/emissions/emissions-data.service.ts");

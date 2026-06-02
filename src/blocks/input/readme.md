@@ -52,7 +52,7 @@ Prefix are hardcoded to 'search' icon for now.
 
 ### Used by
 
- - [noi-emission-data-list](../../public-components/a22-emission-index/partials/air-quality-list)
+ - [noi-emission-data-list](../../public-components/a22-emission-index/partials/emission-list)
 
 ### Depends on
 

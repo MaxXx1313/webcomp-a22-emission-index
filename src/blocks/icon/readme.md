@@ -31,7 +31,7 @@ Icon size can be changed by 'font-size' style
 ### Used by
 
  - [noi-a22-emission-index](../../public-components/a22-emission-index)
- - [noi-emission-data-list](../../public-components/a22-emission-index/partials/air-quality-list)
+ - [noi-emission-data-list](../../public-components/a22-emission-index/partials/emission-list)
  - [noi-input](../input)
 
 ### Graph

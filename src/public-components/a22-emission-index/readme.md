@@ -70,7 +70,7 @@ Type: `Promise<void>`
 
 ### Depends on
 
-- [noi-emission-data-list](./partials/air-quality-list)
+- [noi-emission-data-list](partials/emission-list)
 - [noi-button](../../blocks/button)
 - [noi-icon](../../blocks/icon)
 - [noi-map](../../blocks/map)
