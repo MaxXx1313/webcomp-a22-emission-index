@@ -97,6 +97,7 @@ export class EmissionIndexComponent implements StencilComponent {
   }
 
   _onLanguageChanged() {
+    this._recalculateMarkers();
     forceUpdate(this.el);
   }
 
@@ -337,10 +338,10 @@ export class EmissionIndexComponent implements StencilComponent {
         <div class="popup2__content">
 
             <div class="lane-direction">
-              <div class="lane-direction__label border-bottom border-top border-right--desktop">Direzione sud</div>
+              <div class="lane-direction__label border-bottom border-top border-right--desktop">${this.languageService.translate('direction.south')}</div>
               <div class="lane-direction__value">
                   <div class="lane border-right">
-                      <div class="lane__label">${this._lane_icon('south-slow')} corsia di marcia</div>
+                      <div class="lane__label">${this._lane_icon('south-slow')} ${this.languageService.translate('lane.slow')}</div>
 
                       <div class="lane__content">
                         <div class="lane__value">${this._emission_value(cluster.southSlowLane)}</div>
@@ -348,7 +349,7 @@ export class EmissionIndexComponent implements StencilComponent {
                   </div>
 
                   <div class="lane border-right--d">
-                      <div class="lane__label">${this._lane_icon('south-fast')} corsia di sorpasso</div>
+                      <div class="lane__label">${this._lane_icon('south-fast')} ${this.languageService.translate('lane.fast')}</div>
 
                       <div class="lane__content">
                         <div class="lane__value">${this._emission_value(cluster.southFastLane)}</div>
@@ -359,10 +360,10 @@ export class EmissionIndexComponent implements StencilComponent {
 
 
             <div class="lane-direction">
-              <div class="lane-direction__label border-bottom border-top">Direzione nord</div>
+              <div class="lane-direction__label border-bottom border-top">${this.languageService.translate('direction.north')}</div>
               <div class="lane-direction__value">
                   <div class="lane border-right">
-                      <div class="lane__label">${this._lane_icon('north-fast')} corsia di sorpasso</div>
+                      <div class="lane__label">${this._lane_icon('north-fast')} ${this.languageService.translate('lane.fast')}</div>
 
                       <div class="lane__content">
                         <div class="lane__value">${this._emission_value(cluster.northFastLane)}</div>
@@ -370,7 +371,7 @@ export class EmissionIndexComponent implements StencilComponent {
                   </div>
 
                   <div class="lane">
-                      <div class="lane__label">${this._lane_icon('north-slow')} corsia di marcia</div>
+                      <div class="lane__label">${this._lane_icon('north-slow')} ${this.languageService.translate('lane.slow')}</div>
 
                       <div class="lane__content">
                         <div class="lane__value">${this._emission_value(cluster.northSlowLane)}</div>

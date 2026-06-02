@@ -438,11 +438,7 @@ noi-map {
 }
 
 .lane__content {
-  display: grid;
-  grid-template-columns: 1.5em 1fr;
-  gap: 0.5ch;
   padding: 0 1ch;
-  align-items: center;
   white-space: nowrap;
 }
 

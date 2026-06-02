@@ -8,5 +8,9 @@
   "pollution--unknown": "n/a",
   "pollution--low": "Low",
   "pollution--medium": "Medium",
-  "pollution--high": "High"
+  "pollution--high": "High",
+  "direction.south": "South direction",
+  "direction.north": "North direction",
+  "lane.slow": "Slow lane",
+  "lane.fast": "Fast lane"
 }

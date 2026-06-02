@@ -5,8 +5,12 @@
   "app.parameter.nox": "NOx",
   "app.parameter.co2": "CO2",
   "app.measureTime": "Rilevato",
-  "pollution--unknown": "n/a",
-  "pollution--low": "Low",
-  "pollution--medium": "Medium",
-  "pollution--high": "High"
+  "pollution--unknown": "n/d",
+  "pollution--low": "Basso",
+  "pollution--medium": "Medio",
+  "pollution--high": "Alto",
+  "direction.south": "Direzione sud",
+  "direction.north": "Direzione nord",
+  "lane.slow": "corsia di marcia",
+  "lane.fast": "corsia di sorpasso"
 }
