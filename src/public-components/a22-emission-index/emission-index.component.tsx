@@ -2,7 +2,17 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { Component, Element, forceUpdate, h, Host, Method, Prop, State, Watch } from "@stencil/core";
+import {
+  Component,
+  Element,
+  forceUpdate,
+  h,
+  Host,
+  Method,
+  Prop,
+  State,
+  Watch
+} from "@stencil/core";
 import { DivIcon, LayerGroup, Map, Marker, Polyline, Popup } from 'leaflet';
 import { getLayoutClass, resolveLayoutAuto, ViewLayout } from "../../utils/breakpoints";
 import { LanguageDataService } from "../../data/language/language-data-service";
@@ -152,7 +162,7 @@ export class EmissionIndexComponent implements StencilComponent {
   }
 
   _recalculateMarkers() {
-    this.markersLayer.clearLayers();
+    this.markersLayer?.clearLayers();
     this.markerMap = {};
 
     //

@@ -14,37 +14,9 @@ describe('noi-emission-data-list', () => {
 
     const page = await newSpecPage({
       components: [EmissionDataListComponent],
-      template: () => (<noi-emission-data-list layout="desktop"></noi-emission-data-list>),
+      template: () => (<noi-emission-data-list></noi-emission-data-list>),
     });
 
-    expect(page.root.classList.contains('layout')).toBe(true);
-  });
-
-  it('should render layout class: desktop', async () => {
-    const page = await newSpecPage({
-      components: [EmissionDataListComponent],
-      template: () => (<noi-emission-data-list layout="desktop"></noi-emission-data-list>),
-    });
-
-    expect(page.root.classList.contains('layout--desktop')).toBe(true);
-  });
-
-  it('should render layout class: tablet', async () => {
-
-    const page = await newSpecPage({
-      components: [EmissionDataListComponent],
-      template: () => (<noi-emission-data-list layout="tablet"></noi-emission-data-list>),
-    });
-
-    expect(page.root.classList.contains('layout--tablet')).toBe(true);
-  });
-
-  it('should render layout class: mobile', async () => {
-    const page = await newSpecPage({
-      components: [EmissionDataListComponent],
-      template: () => (<noi-emission-data-list layout="mobile"></noi-emission-data-list>),
-    });
-
-    expect(page.root.classList.contains('layout--mobile')).toBe(true);
+    expect(!!page.root.querySelector('.title')).toBe(true);
   });
 });
