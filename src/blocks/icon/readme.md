@@ -30,13 +30,15 @@ Icon size can be changed by 'font-size' style
 
 ### Used by
 
- - [noi-air-quality-list](../../public-components/a22-emission-index/partials/air-quality-list)
+ - [noi-a22-emission-index](../../public-components/a22-emission-index)
+ - [noi-emission-data-list](../../public-components/a22-emission-index/partials/air-quality-list)
  - [noi-input](../input)
 
 ### Graph
 ```mermaid
 graph TD;
-  noi-air-quality-list --> noi-icon
+  noi-a22-emission-index --> noi-icon
+  noi-emission-data-list --> noi-icon
   noi-input --> noi-icon
   style noi-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```

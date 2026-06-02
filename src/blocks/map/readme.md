@@ -35,12 +35,12 @@ SPDX-License-Identifier: CC0-1.0
 
 ### Used by
 
- - [noi-a22-air-quality](../../public-components/a22-emission-index)
+ - [noi-a22-emission-index](../../public-components/a22-emission-index)
 
 ### Graph
 ```mermaid
 graph TD;
-  noi-a22-air-quality --> noi-map
+  noi-a22-emission-index --> noi-map
   style noi-map fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

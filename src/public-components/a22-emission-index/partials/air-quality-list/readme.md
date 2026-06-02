@@ -12,29 +12,28 @@ SPDX-License-Identifier: CC0-1.0
 
 ## Overview
 
-(INTERNAL) part of 'noi-a22-air-quality'
+(INTERNAL)
 
 ## Properties
 
-| Property     | Attribute     | Description | Type                                          | Default     |
-| ------------ | ------------- | ----------- | --------------------------------------------- | ----------- |
-| `idSelected` | `id-selected` |             | `string`                                      | `null`      |
-| `layout`     | `layout`      |             | `"auto" \| "desktop" \| "mobile" \| "tablet"` | `undefined` |
-| `stationArr` | --            |             | `AirQualityShort[]`                           | `null`      |
+| Property     | Attribute     | Description | Type             | Default |
+| ------------ | ------------- | ----------- | ---------------- | ------- |
+| `idSelected` | `id-selected` |             | `string`         | `null`  |
+| `stationArr` | --            |             | `EmissionData[]` | `null`  |
 
 
 ## Events
 
-| Event       | Description | Type                           |
-| ----------- | ----------- | ------------------------------ |
-| `itemClick` |             | `CustomEvent<AirQualityShort>` |
+| Event       | Description | Type                        |
+| ----------- | ----------- | --------------------------- |
+| `itemClick` |             | `CustomEvent<EmissionData>` |
 
 
 ## Dependencies
 
 ### Used by
 
- - [noi-a22-air-quality](../..)
+ - [noi-a22-emission-index](../..)
 
 ### Depends on
 
@@ -44,12 +43,12 @@ SPDX-License-Identifier: CC0-1.0
 ### Graph
 ```mermaid
 graph TD;
-  noi-air-quality-list --> noi-icon
-  noi-air-quality-list --> noi-input
+  noi-emission-data-list --> noi-icon
+  noi-emission-data-list --> noi-input
   noi-input --> noi-icon
   noi-input --> noi-button
-  noi-a22-air-quality --> noi-air-quality-list
-  style noi-air-quality-list fill:#f9f,stroke:#333,stroke-width:4px
+  noi-a22-emission-index --> noi-emission-data-list
+  style noi-emission-data-list fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------

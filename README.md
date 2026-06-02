@@ -10,36 +10,14 @@ SPDX-License-Identifier: CC0-1.0
 [![REUSE status](https://api.reuse.software/badge/github.com/noi-techpark/webcomp-a22-emission-index)](https://api.reuse.software/info/github.com/noi-techpark/webcomp-a22-emission-index)
 [![CI/CD](https://github.com/noi-techpark/webcomp-a22-emission-index/actions/workflows/main.yml/badge.svg)](https://github.com/noi-techpark/webcomp-a22-emission-index/actions/workflows/main.yml)
 
-A responsive webcomponent for showing travel times on Brennerlec A22 road
+A responsive webcomponent for showing the environmental impact associated to the real-time traffic on the A22 highway
 
-- [Brennerlec air quality](#brennerlec-air-quality)
+- [Brennerlec emission index](#brennerlec-emission-index)
   - [Usage](#usage)
     - [Attributes](#attributes)
       - [language](#language)
       - [layout](#layout)
     - [CSS varialbles](#css-variables)
-      - [--color-primary, --color-primary-rgb](#--color-primary---color-primary-rgb)
-      - [--color-secondary](#--color-secondary)
-      - [--color-tertiary](#--color-tertiary)
-      - [--color-text](#--color-text)
-      - [--color-background](#--color-background)
-      - [--color-footer](#--color-footer)
-      - [--map-line-color](#--map-line-color)
-      - [--color-air-good](#--color-air-good)
-      - [--color-air-good-contrast](#--color-air-good-contrast)
-      - [--color-air-fair](#--color-air-fair)
-      - [--color-air-fair-contrast](#--color-air-fair-contrast)
-      - [--color-air-moderate](#--color-air-moderate)
-      - [--color-air-moderate-contrast](#--color-air-moderate-contrast)
-      - [--color-air-poor](#--color-air-poor)
-      - [--color-air-poor-contrast](#--color-air-poor-contrast)
-      - [--color-air-very-poor](#--color-air-very-poor)
-      - [--color-air-very-poor-contrast](#--color-air-very-poor-contrast)
-      - [--color-air-extremely-poor](#--color-air-extremely-poor)
-      - [--color-air-extremely-poor-contrast](#--color-air-extremely-poor-contrast)
-      - [--color-air-unknown](#--color-air-unknown)
-      - [--scrollbar-color](#--scrollbar-color)
-      - [--scrollbar-bg](#--scrollbar-bg)
   - [Getting started](#getting-started)
     - [Prerequisites](#prerequisites)
     - [Source code](#source-code)
@@ -106,19 +84,37 @@ Default
 : 'auto', which means the layout will dynamically adjust to screen size
 
 Options
-: "desktop", "mobile", "auto"
+: "desktop", "tablet", "mobile", "auto"
 
 
 ### CSS variables
 
-The component supports the following variables to adjust the appearance.
+This is regular CSS styles for the component, but specific adjustment is supported.
+
+| Name                            | Description                               |
+| ------------------------------- | ----------------------------------------- |
+| `--color-background`            | Background color                          |
+| `--color-footer`                | Footer background color                   |
+| `--color-level-high`            | Color for 'poor' air quality              |
+| `--color-level-high-contrast`   | Contrast color for 'poor' air quality     |
+| `--color-level-low`             | Color for 'good' air quality              |
+| `--color-level-low-contrast`    | Contrast color for 'good' air quality     |
+| `--color-level-medium`          | Color for 'moderate' air quality          |
+| `--color-level-medium-contrast` | Contrast color for 'moderate' air quality |
+| `--color-level-unknown`         | Color for unknown/missing air quality     |
+| `--color-primary`               | Primary color                             |
+| `--color-primary-rgb`           | Primary color in RGB format               |
+| `--color-secondary`             | Secondary color                           |
+| `--color-tertiary`              | Third color                               |
+| `--color-text`                  | Text color                                |
+| `--map-line-color`              | Map line color                            |
+| `--scrollbar-bg`                | Scrollbar background color                |
+| `--scrollbar-color`             | Scrollbar thumb color                     |
+
 Here is an example of dark mode styles:
 
 ```css
-noi-a22-emission-index.dark {
-  font-family: cursive;
-  outline: 1px solid red;
-
+  noi-a22-emission-index.dark {
   --color-primary: rgb(224, 224, 224);
   --color-secondary: rgb(224, 224, 224);
   --color-text: #EEE;
@@ -150,175 +146,17 @@ noi-a22-emission-index.dark {
   --color-air-extremely-poor-contrast: #EEE;
 }
 
-noi-a22-emission-index.dark::part(marker){
+noi-a22-emission-index.dark::part(marker) {
   background: #333;
 
   border: 1px solid currentColor;
   border-radius: 50%;
 }
-noi-a22-emission-index.dark::part(marker-icon){
+
+noi-a22-emission-index.dark::part(marker-icon) {
   color: currentColor;
 }
 ```
-
-
-#### --color-primary, --color-primary-rgb
-
-Primary color and it's rgb representation (should correspond to the first value). Default is:
-```css
---color-primary: #0068B4;
---color-primary-rgb: 0, 104, 180;
-```
-
-#### --color-secondary
-
-Secondary color. Default is:
-```css
-  -color-secondary: #00A767;
-```
-#### --color-tertiary
-
-Third color. Default is:
-```css
---color-tertiary: #6792AA;
-```
-
-#### --color-text
-
-Text color. Default is:
-```css
---color-text: #333333;
-```
-
-#### --color-background
-
-Background color. Default is:
-```css
---color-background: #FFFFFF;
-```
-
-#### --color-footer
-
-Footer background color. Default is:
-```css
---color-footer: #0068B4;
-```
-
-#### --map-line-color
-
-Map line color. Default is:
-```css
---map-line-color: #3a9c77;
-```
-
-####  --color-air-good
-
-Color for 'good' air quality
-```css
---color-air-good: #50f0e6;
-```
-
-####  --color-air-good-contrast
-
-Contrast color for 'good' air quality
-```css
---color-air-good-contrast: #333333;
-```
-
-####  --color-air-fair
-
-Color for 'fair' air quality
-```css
---color-air-fair: #50ccaa;
-```
-
-####  --color-air-fair-contrast
-
-Contrast color for 'fair' air quality
-```css
---color-air-fair-contrast: #EEE;
-```
-
-####  --color-air-moderate
-
-Color for 'moderate' air quality
-```css
---color-air-moderate: #f0e641;
-```
-
-####  --color-air-moderate-contrast
-
-Contrast color for 'moderate' air quality
-```css
---color-air-moderate-contrast: #333333;
-```
-
-####  --color-air-poor
-
-Color for 'poor' air quality
-```css
---color-air-poor: #ff5050;
-```
-
-####  --color-air-poor-contrast
-
-Contrast color for 'poor' air quality
-```css
---color-air-poor-contrast: #EEE;
-```
-
-####  --color-air-very-poor
-
-Color for 'very poor' air quality
-```css
---color-air-very-poor: #960032;
-```
-
-####  --color-air-very-poor-contrast
-
-Contrast color for 'very poor' air quality
-```css
---color-air-very-poor-contrast: #EEE;
-```
-
-####  --color-air-extremely-poor
-
-Color for 'extremely poor' air quality
-```css
---color-air-extremely-poor: #7d2181;
-```
-
-####  --color-air-extremely-poor-contrast
-
-Contrast color for 'extremely poor' air quality
-```css
---color-air-extremely-poor-contrast: #EEE;
-```
-
-#### --color-air-unknown
-
-Color for unknown/missing air quality. Default is:
-
-```css
---color-air-unknown: #A1A1A1;
-```
-
-#### --scrollbar-color
-
-Scrollbar thumb color. Default is:
-
-```css
---scrollbar-color: initial;
-```
-
-#### --scrollbar-bg
-
-Scrollbar background color. Default is:
-
-```css
---scrollbar-bg: initial;
-```
-
 
 ## Getting started
 

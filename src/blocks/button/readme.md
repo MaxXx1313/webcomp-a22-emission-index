@@ -50,11 +50,13 @@ SPDX-License-Identifier: CC0-1.0
 
 ### Used by
 
+ - [noi-a22-emission-index](../../public-components/a22-emission-index)
  - [noi-input](../input)
 
 ### Graph
 ```mermaid
 graph TD;
+  noi-a22-emission-index --> noi-button
   noi-input --> noi-button
   style noi-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
